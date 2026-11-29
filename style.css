@@ -1,15 +1,29 @@
+@font-face {
+  font-family: SpaceGrotesk;
+  src: url('/fonts/SpaceGrotesk.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: JetBrainsMono;
+  src: url('/fonts/JetBrainsMono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: swap;
+}
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #162823;
-  background: #e8e9e2;
+  font-family: SpaceGrotesk, sans-serif;
+  font-size: 16px;
+  color-scheme: dark;
+  color: #e5eedf;
+  background: #101a15;
   font-synthesis: none;
-  --ink: #162823;
-  --muted: #67746e;
-  --line: #cbd1c8;
-  --paper: #f8f9f3;
-  --lime: #d9f279;
-  --teal: #267866;
-  --mono: Consolas, 'Liberation Mono', monospace;
+  --ink: #e5eedf;
+  --muted: #a3b59f;
+  --line: #354b39;
+  --paper: #1a2920;
+  --lime: #c7e96f;
+  --teal: #80cbb0;
+  --mono: JetBrainsMono, monospace;
 }
 * {
   box-sizing: border-box;
@@ -42,7 +56,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #598a2f;
+  outline: 3px solid #c7e96f;
   outline-offset: 3px;
 }
 button {
@@ -53,7 +67,7 @@ button {
   font-size: 12px;
 }
 button:hover:not(:disabled) {
-  background: #dde4d4;
+  background: #2a3e2d;
 }
 a {
   color: inherit;
@@ -63,7 +77,7 @@ a {
   display: none !important;
 }
 .masthead {
-  background: var(--ink);
+  background: #0d1712;
   color: #edf3e1;
   display: flex;
   align-items: center;
@@ -145,7 +159,7 @@ a {
 #history-count {
   display: inline-block;
   background: var(--lime);
-  color: var(--ink);
+  color: #142016;
   padding: 2px 5px;
   margin-left: 8px;
   font: 10px var(--mono);
@@ -169,7 +183,7 @@ h1 {
   margin: 0;
 }
 h1 > span {
-  color: #8d9a79;
+  color: #a6be8c;
 }
 .workspace-status {
   font: 10px var(--mono);
@@ -186,10 +200,10 @@ h1 > span {
   border-radius: 50%;
 }
 .workspace-status i.ready {
-  background: #577f2f;
+  background: #c7e96f;
 }
 .workspace-status i.error {
-  background: #b64932;
+  background: #eeb09b;
 }
 .bench {
   display: grid;
@@ -200,7 +214,7 @@ h1 > span {
 .editor-panel {
   min-width: 0;
   border-right: 1px solid var(--line);
-  background: #eef1e7;
+  background: #17251c;
 }
 .section-heading {
   display: flex;
@@ -246,7 +260,7 @@ h1 > span {
 #experiment-name {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #bfc8b7;
+  border-bottom: 1px solid #465b40;
   margin: 0 23px 20px;
   width: calc(100% - 46px);
   font-size: 17px;
@@ -260,7 +274,7 @@ h1 > span {
   color: #e8efdd;
   min-height: 271px;
   margin: 0 12px;
-  box-shadow: 0 5px 0 #d8ded0;
+  box-shadow: 0 5px 0 #0e1812;
   border: 1px solid #101f18;
 }
 .sql-shell pre {
@@ -308,7 +322,7 @@ h1 > span {
 .parameters textarea {
   margin-top: 9px;
   width: 100%;
-  background: #f8faf3;
+  background: #142018;
   border: 1px solid var(--line);
   padding: 10px;
   font: 11px/1.6 var(--mono);
@@ -335,7 +349,7 @@ legend {
   cursor: pointer;
 }
 #indexes input {
-  accent-color: var(--ink);
+  accent-color: var(--lime);
   margin: 2px 0;
 }
 #indexes small {
@@ -364,9 +378,9 @@ legend {
   color: var(--ink);
 }
 button.primary {
-  background: var(--ink);
-  color: var(--lime);
-  border-color: var(--ink);
+  background: var(--lime);
+  color: #142016;
+  border-color: var(--lime);
   font-weight: 600;
   padding: 12px 16px;
 }
@@ -374,7 +388,7 @@ button.primary {
   margin-left: 22px;
 }
 button.primary:hover:not(:disabled) {
-  background: #35523f;
+  background: #d8f98a;
 }
 .status {
   font-size: 10px;
@@ -384,7 +398,7 @@ button.primary:hover:not(:disabled) {
   color: var(--muted);
 }
 .status.error {
-  color: #9c3525;
+  color: #f0b49c;
 }
 .plan-panel {
   min-width: 0;
@@ -420,19 +434,20 @@ button.primary:hover:not(:disabled) {
 .state {
   font: 8px var(--mono);
   letter-spacing: 0.5px;
-  background: #e4e9dc;
+  background: #2c3e2b;
   padding: 5px 6px;
   white-space: nowrap;
 }
 .state.running,
 .state.queued {
   background: var(--lime);
+  color: #142016;
 }
 .state.failed,
 .state.interrupted,
 .state.cancelled {
-  background: #f0d5c6;
-  color: #8d371e;
+  background: #473025;
+  color: #f0b49c;
 }
 .binding {
   font: 9px/1.6 var(--mono);
@@ -467,13 +482,13 @@ button.primary:hover:not(:disabled) {
   flex: 1;
 }
 .plan-selectors > span {
-  color: #7b8e72;
+  color: #a6be8c;
 }
 .plan-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 363px;
-  background-image: radial-gradient(#d7ded0 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#2c3d2e 0.7px, transparent 0.7px);
   background-size: 11px 11px;
 }
 .plan-tree {
@@ -481,7 +496,7 @@ button.primary:hover:not(:disabled) {
   padding: 22px 18px;
   overflow: auto;
   max-height: 480px;
-  scrollbar-color: #b4c4a6 transparent;
+  scrollbar-color: #526b48 transparent;
 }
 .plan-tree + .plan-tree {
   border-left: 1px solid var(--line);
@@ -492,7 +507,7 @@ button.primary:hover:not(:disabled) {
   list-style: none;
 }
 .tree-list .tree-list {
-  border-left: 1px solid #aec3a1;
+  border-left: 1px solid #52784c;
   margin: 8px 0 0 10px;
   padding-left: 14px;
 }
@@ -501,29 +516,29 @@ button.primary:hover:not(:disabled) {
   padding-bottom: 13px;
 }
 .operator-card {
-  border: 1px solid #bccbb2;
-  background: #f8fbf2;
+  border: 1px solid #45663f;
+  background: #23372a;
   padding: 10px 11px;
-  box-shadow: 3px 3px 0 #e1e8d9;
+  box-shadow: 3px 3px 0 #0f1b13;
 }
 .operator-card strong {
   display: block;
   font: 10px/1.4 var(--mono);
   font-weight: bold;
-  color: #32694d;
+  color: #9bd6b7;
   overflow-wrap: anywhere;
 }
 .operator-card.scan {
-  border-color: #d3bca1;
-  background: #fffaf0;
+  border-color: #6a5b3c;
+  background: #322f22;
 }
 .operator-card.scan strong {
-  color: #975d2d;
+  color: #e2bf7b;
 }
 .operator-card small {
   display: block;
   font: 9px/1.6 var(--mono);
-  color: #64725e;
+  color: #b0bda1;
   margin-top: 6px;
   overflow-wrap: anywhere;
 }
@@ -554,14 +569,14 @@ button.primary:hover:not(:disabled) {
   align-items: center;
   gap: 13px;
   padding: 17px 21px;
-  background: #eff3e7;
+  background: #213522;
   min-height: 66px;
 }
 .agreement-icon {
   display: grid;
   place-items: center;
-  background: #dfe9d2;
-  color: #395e25;
+  background: #36532d;
+  color: #c7e69d;
   width: 28px;
   height: 28px;
   flex: none;
@@ -577,14 +592,14 @@ button.primary:hover:not(:disabled) {
   margin-top: 4px;
 }
 .agreement.different {
-  background: #faeee0;
+  background: #382d20;
 }
 .agreement.different .agreement-icon {
-  background: #eed5b8;
-  color: #9c4c28;
+  background: #634728;
+  color: #f4c896;
 }
 .agreement.inconclusive {
-  background: #ebece6;
+  background: #28372b;
 }
 .measurement-panel,
 .results-panel {
@@ -602,7 +617,7 @@ button.primary:hover:not(:disabled) {
   gap: 16px;
   align-items: center;
   min-height: 50px;
-  border-bottom: 1px solid #e2e6db;
+  border-bottom: 1px solid #344a36;
 }
 .timing-row:last-child {
   border-bottom: 0;
@@ -623,10 +638,10 @@ button.primary:hover:not(:disabled) {
     to right,
     transparent 0,
     transparent calc(25% - 1px),
-    #dbe1d3 calc(25% - 1px),
-    #dbe1d3 25%
+    #364c39 calc(25% - 1px),
+    #364c39 25%
   );
-  border-left: 1px solid #adbca4;
+  border-left: 1px solid #55724c;
 }
 .timing-bar {
   height: 14px;
@@ -634,20 +649,20 @@ button.primary:hover:not(:disabled) {
   position: absolute;
   top: 5px;
   left: 0;
-  background: #788c6c;
+  background: #7a9d70;
 }
 .timing-row:nth-child(2) .timing-bar {
-  background: #a7be53;
+  background: #c7e96f;
 }
 .timing-row:nth-child(3) .timing-bar {
-  background: #428d77;
+  background: #7dc9ad;
 }
 .timing-dot {
   position: absolute;
   top: 1px;
   width: 1px;
   height: 22px;
-  background: #14291b;
+  background: #e9f4cf;
   opacity: 0.55;
 }
 .timing-value {
@@ -706,8 +721,8 @@ button.primary:hover:not(:disabled) {
 }
 .data-table th {
   text-align: left;
-  background: #ecf0e4;
-  color: #627254;
+  background: #243829;
+  color: #bfd0b2;
   font-size: 9px;
   font-weight: normal;
   position: sticky;
@@ -718,20 +733,20 @@ button.primary:hover:not(:disabled) {
 .data-table th,
 .data-table td {
   padding: 10px 20px;
-  border-bottom: 1px solid #e3e8d9;
+  border-bottom: 1px solid #344a36;
   white-space: nowrap;
 }
 .data-table tr:hover td {
-  background: #f0f4e7;
+  background: #29402e;
 }
 .data-table td small {
   font-size: 8px;
-  color: #819075;
+  color: #b0c29e;
   margin-right: 7px;
 }
 .null {
   font-style: italic;
-  color: #7e8b71;
+  color: #c3bd8e;
 }
 .difference {
   padding: 17px 21px;
@@ -741,7 +756,7 @@ button.primary:hover:not(:disabled) {
   font: 10px/1.7 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #f2ecdf;
+  background: #2c2d20;
   padding: 14px;
 }
 .events {
@@ -780,7 +795,7 @@ dialog {
   color: var(--ink);
   width: min(620px, 94vw);
   max-height: 90vh;
-  box-shadow: 0 20px 80px #16282344;
+  box-shadow: 0 20px 80px #0009;
 }
 dialog::backdrop {
   background: #11271e88;
@@ -816,7 +831,7 @@ dialog::backdrop {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 15px;
-  background: #e9eee0;
+  background: #142219;
 }
 #drawer-content a {
   overflow-wrap: anywhere;
@@ -884,7 +899,7 @@ dialog::backdrop {
 #pending-retry {
   margin: 0 23px 18px;
   padding: 10px;
-  background: #f2dfbb;
+  background: #433a23;
   font-size: 11px;
 }
 #pending-retry button {
@@ -894,15 +909,15 @@ dialog::backdrop {
 }
 .error-copy {
   font: 11px/1.7 var(--mono);
-  color: #a13f26;
+  color: #efb09a;
   overflow-wrap: anywhere;
 }
 .write-check {
   font: 11px/1.8 var(--mono);
   white-space: pre-line;
   padding: 12px;
-  background: #e5eedc;
-  border-left: 2px solid #87aa5b;
+  background: #263c26;
+  border-left: 2px solid #b8da77;
   margin-bottom: 12px;
 }
 .run-pulse .workspace-status i {
@@ -1167,12 +1182,12 @@ dialog::backdrop {
 .diff-verdict {
   font: 10px var(--mono);
   padding: 5px 8px;
-  background: #deebce;
-  color: #42652d;
+  background: #2d4627;
+  color: #c0dda0;
 }
 .diff-verdict.different {
-  color: #924a2a;
-  background: #f4dcc0;
+  color: #edc18d;
+  background: #4a3523;
 }
 .diff-summary {
   font: 11px/1.8 var(--mono);
@@ -1188,7 +1203,7 @@ dialog::backdrop {
 .diff-side {
   min-width: 0;
   border: 1px solid var(--line);
-  background: #fafbf5;
+  background: #1c3023;
 }
 .diff-side h4 {
   font-size: 12px;
@@ -1213,7 +1228,7 @@ dialog::backdrop {
 .data-table .type-label {
   display: block;
   font-size: 10px;
-  color: #718267;
+  color: #b6c69e;
   margin-top: 3px;
 }
 .raw-comparison {

@@ -32,3 +32,9 @@ The interface, CSS mark and operator diagrams are original code. Plan diagrams d
 The [Grafana job source](job-source.json) is a responsibility reference, not employment history, employer code or an affiliation.
 
 The older docs/workbench.png is retained historical imagery of the original synthetic SQLite interface; it is not evidence of the rebuilt application.
+
+## Bundled typography
+
+Space Grotesk supplies the interface typography; JetBrains Mono supplies SQL, physical operator details, typed values and measurements. Both are bundled under `assets/fonts` with their SIL Open Font License 1.1 files. The [font manifest](../assets/fonts/provenance.json) records pinned upstream Google Fonts commit URLs, byte counts and SHA-256 digests. Runtime font requests stay on this app's loopback origin.
+
+The dark-theme revision changes CSS, document color-scheme metadata and two exact static font routes. It does not change SQL execution, source preparation, database schemas or experiment contracts. Because the static routes live in a source-hashed server file, the six-case evidence was genuinely regenerated in a separate workspace and reverified rather than attaching a new hash to previous measurements.

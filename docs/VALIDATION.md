@@ -26,7 +26,7 @@ Observed child exit time is polling-based evidence from this machine, not a late
 
 The root reviewer used CUA to operate the live app. Seven [capture records](validation/screenshots.json) identify actual saved JPEG bytes, dimensions and filesystem save timestamps:
 
-- [Indexed query](screenshots/indexed-query.jpg): submitted Community index review as experiment #7 and verified 25 equal typed rows across three variants.
+- [Indexed query](screenshots/indexed-query.jpg): loaded retained Community index review experiment #7, restored its accepted inputs and inspected 25 equal typed rows across three variants.
 - [Column-store plan](screenshots/column-store.jpg): selected actual DuckDB physical operators.
 - [Measured samples](screenshots/measurements.jpg): inspected five repetitions and index setup cost.
 - [Typed differences](screenshots/typed-difference.jpg): inspected paired integer/float rows, counts and collapsed raw details.
@@ -34,7 +34,9 @@ The root reviewer used CUA to operate the live app. Seven [capture records](vali
 - [Source/schema](screenshots/source.jpg): inspected publisher provenance, fields and preserved exceptions.
 - [Mobile](screenshots/mobile.jpg): requested a 390×844 viewport, measured a 375 px document width and confirmed no page-level horizontal overflow.
 
-The browser downloaded [browser-export.json](validation/browser-export.json); its parsed object matched the saved live catalog object exactly. The browser experiment is separate from the freshly regenerated six-case report, so observed timings differ.
+The earlier functional review submitted experiment #7. The final dark-theme recapture loaded that saved experiment; it did not run a new timing trial or download. Space Grotesk and the local fonts loaded, and no error or warning logs were observed. The separate fresh `.runtime/dark-evidence-final` run binds the revised source to the six-case report. [Theme validation](validation/dark-theme.json).
+
+The earlier browser review downloaded [browser-export.json](validation/browser-export.json); its parsed object matched the saved live catalog object exactly. The browser experiment is separate from the freshly regenerated six-case report, so observed timings differ.
 
 No browser console errors were observed in reviewed flows. This is recorded functional/visual review, not exhaustive browser coverage or assistive-technology certification.
 

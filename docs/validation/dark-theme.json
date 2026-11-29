@@ -1,0 +1,43 @@
+{
+  "recorded_at_utc": "2026-11-29T20:16:47.480834+00:00",
+  "theme": "dark forest",
+  "fonts": [
+    "Space Grotesk",
+    "JetBrains Mono"
+  ],
+  "frontend_changes": [
+    "style.css",
+    "index.html",
+    "assets/fonts"
+  ],
+  "server_change": "Two explicit static font routes only; no database or API behavior changes.",
+  "database_logic_diff": "No changes under quarry/, engine.py, app.js or scripts/.",
+  "validation": {
+    "python_tests_passed": 33,
+    "javascript_syntax": "passed",
+    "font_http_sha256": "both local font responses match pinned provenance",
+    "fresh_experiments": 6,
+    "measured_samples": 90,
+    "independent_csv_rows": 475418,
+    "independent_engine_or_trial_checks": 30,
+    "implementation_hash_inventory": "all current source files match regenerated evidence",
+    "fresh_workspace": ".runtime/dark-evidence-final",
+    "evidence_sha256": "e6c9d92d9e20869443f96b6f04098c9fa6f6716ec00d32ee25e027071af72dfb",
+    "utf8_diff_scope": "Server diff consists of two static font routes; HTML diff consists of one color-scheme meta tag."
+  },
+  "browser": {
+    "status": "Seven final dark-theme JPEGs captured and visually inspected by root via CUA",
+    "font": "Computed body Space Grotesk; local fonts loaded",
+    "console": "No error or warning logs in reviewed flows",
+    "mobile": {
+      "requested": [
+        390,
+        844
+      ],
+      "document_width": 375,
+      "horizontal_overflow": false
+    },
+    "scope": "Existing demo #7 indexed/column-store/measurement views, #3 typed difference, #5 copied-write row preview, and source modal. Retained earlier measurements shown; no new browser run or download claimed.",
+    "capture_manifest": "screenshots.json"
+  }
+}

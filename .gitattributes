@@ -3,3 +3,5 @@
 *.jpg -text
 *.png -text
 *.mp4 -text
+*.ttf binary
+assets/fonts/*OFL.txt -text -whitespace

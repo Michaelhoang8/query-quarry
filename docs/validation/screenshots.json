@@ -1,15 +1,15 @@
 {
   "format": "quarry-browser-captures-v1",
-  "recorded_at_utc": "2026-11-29T19:17:08.851293+00:00",
+  "recorded_at_utc": "2026-11-29T20:31:45.515030+00:00",
   "timestamp_meaning": "Filesystem save time; not independent camera acquisition metadata.",
   "screenshots": [
     {
       "path": "docs/screenshots/column-store.jpg",
-      "sha256": "7cc5c450451f16deeb3cd06f95fdf0cfc38f2bddb15194a919c81f72a5cca7e3",
-      "bytes": 113126,
+      "sha256": "4f4943fd28061d09af3a6b53f8865b2827330a8eb2eff305c8cc603647151079",
+      "bytes": 112332,
       "width": 1425,
       "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:11:02.347818+00:00",
+      "saved_file_mtime_utc": "2026-11-29T20:29:52.509998+00:00",
       "workflow": "Changed right-hand engine to the actual DuckDB physical plan for the saved community experiment.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
@@ -19,12 +19,12 @@
     },
     {
       "path": "docs/screenshots/indexed-query.jpg",
-      "sha256": "3d066c851f2b4922bfcfbc79a1e7c78b4633dd3edd5fd33b7c41ca638ae6bc79",
-      "bytes": 104497,
+      "sha256": "fd48381f2f11531df01a0485f285d4616d4778f2af26714eff451c10e7b08cf1",
+      "bytes": 102542,
       "width": 1425,
       "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:11:02.195746+00:00",
-      "workflow": "Root executed Community index review as experiment #7; compared primary-key SQLite and the selected covering index on 25 real permit rows.",
+      "saved_file_mtime_utc": "2026-11-29T20:29:52.360111+00:00",
+      "workflow": "Loaded retained experiment #7 Community index review and restored inputs; compared primary-key SQLite and selected-index plans for 25 equal typed rows.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
         "width": 1440,
@@ -33,11 +33,11 @@
     },
     {
       "path": "docs/screenshots/measurements.jpg",
-      "sha256": "41214b4f43c56a12ee5b513b26dbbeac45392d8bc0889ecaee819444e58eaca8",
-      "bytes": 91835,
+      "sha256": "e884dfbf1048ab8cd8e4e1e53ac37aa514289d2a29ae61e7f27b5c3160235d97",
+      "bytes": 105668,
       "width": 1425,
       "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:11:24.004049+00:00",
+      "saved_file_mtime_utc": "2026-11-29T20:29:52.937281+00:00",
       "workflow": "Inspected the actual five-sample local timing strip, setup cost and typed row preview.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
@@ -47,12 +47,12 @@
     },
     {
       "path": "docs/screenshots/mobile.jpg",
-      "sha256": "efac1c8fe17b168b61a0655632fa76a3fc28ef9b3ff79a973de975e70761fb2c",
-      "bytes": 33014,
+      "sha256": "c25ddfe094ecab8648115ec83937c8500fbaedf85e889bfa3ffd9451a92e8368",
+      "bytes": 35510,
       "width": 375,
       "height": 812,
-      "saved_file_mtime_utc": "2026-11-29T19:12:09.354020+00:00",
-      "workflow": "Narrow viewport 390x844; document measured 375 px wide, no horizontal page overflow.",
+      "saved_file_mtime_utc": "2026-11-29T20:31:30.150895+00:00",
+      "workflow": "Final dark top-of-page editor/header capture after collapsing measurement conditions; scrollY 0, requested 390x844, document 375 px, no page overflow.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
         "width": 390,
@@ -61,11 +61,11 @@
     },
     {
       "path": "docs/screenshots/source.jpg",
-      "sha256": "13e995aedf1f70aec9b324eefa891c16c51776339dfcfe0a55f4382296daa84f",
-      "bytes": 80540,
+      "sha256": "b4a9074589f181fc7e1ac48dc09e63979535edb4669c0d9af2b28ca66727eae4",
+      "bytes": 80333,
       "width": 1425,
       "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:11:24.342248+00:00",
+      "saved_file_mtime_utc": "2026-11-29T20:30:02.170275+00:00",
       "workflow": "Opened the source/schema drawer with pinned publisher provenance and retained source exceptions.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
@@ -75,11 +75,11 @@
     },
     {
       "path": "docs/screenshots/typed-difference.jpg",
-      "sha256": "abb195d35f423bfbf948803529e9df98ad32ed24ce26943a9eccabc210e90b17",
-      "bytes": 81363,
+      "sha256": "c3f2d250f1dbdfe4ae047ea3584758e85e944043c4645c97d21e4e7860ba3759",
+      "bytes": 288254,
       "width": 1425,
-      "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:13:19.816370+00:00",
+      "height": 2565,
+      "saved_file_mtime_utc": "2026-11-29T20:30:43.312355+00:00",
       "workflow": "Opened saved integer-division example #3 and inspected paired typed values with corrected Ordered rows wording.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
@@ -89,11 +89,11 @@
     },
     {
       "path": "docs/screenshots/write-cost.jpg",
-      "sha256": "ab3d9f49e2fbdac9f31a46cf56cb3295650058de8b9abbd22c1724a6b5d15546",
-      "bytes": 121054,
+      "sha256": "a55c9c9318be3bbc900a983421edf96585139b0bbd2b02c39913f3daba4887c3",
+      "bytes": 234808,
       "width": 1425,
-      "height": 990,
-      "saved_file_mtime_utc": "2026-11-29T19:11:35.695630+00:00",
+      "height": 1824,
+      "saved_file_mtime_utc": "2026-11-29T20:30:40.977384+00:00",
       "workflow": "Opened saved write experiment #5 and restored 200-row inputs; inspected five verified copied rollback/commit trials.",
       "capture_tool": "CUA browser screenshot",
       "requested_viewport": {
@@ -108,5 +108,6 @@
     "experiment_id": "37eab2f1-453a-418d-8904-cd5c27bea348",
     "matched_live_catalog_exactly": true
   },
-  "scope": "Actual local browser interactions by root reviewer using CUA. Desktop/mobile screenshots are not synthetic mockups. Core automated checks are recorded separately."
+  "scope": "Actual local browser interactions by root reviewer using CUA. Desktop/mobile screenshots are not synthetic mockups. Core automated checks are recorded separately.",
+  "capture_scope": "Dark-theme recapture of retained genuine demo experiments. No new browser timing run or download during this recapture; fresh source-bound benchmark report was executed separately."
 }

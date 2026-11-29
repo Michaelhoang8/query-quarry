@@ -4,6 +4,8 @@ A local database experiment workbench using **475,418 real City of Calgary build
 
 The rebuild adds disk-backed public data, a separate worker process, durable experiment history, verified write trials and process-kill recovery. The original synthetic SQLite exercise remains available through the documented legacy API.
 
+The dark forest workbench uses locally bundled **Space Grotesk** for interface text and **JetBrains Mono** for SQL, plans and numerical evidence. Both fonts carry retained SIL Open Font License files; no font CDN is contacted.
+
 ![Actual community-history query and execution plans](docs/screenshots/indexed-query.jpg)
 
 ## Run locally
