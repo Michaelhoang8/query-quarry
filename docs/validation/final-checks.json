@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-11-29T19:19:18.728277+00:00",
+  "python": "3.13.17",
+  "system": "Windows-11-10.0.26200-SP0",
+  "checks": {
+    "python_unittest": {
+      "passed": 33,
+      "duration_seconds": 7.589
+    },
+    "javascript_syntax": "passed node --check app.js",
+    "python_ruff": "all checks passed",
+    "independent_csv_reference": "passed all 475418 rows and 30 engine/trial checks",
+    "actual_process_recovery": "passed; see recovery.json",
+    "browser": "seven actual CUA captures and exact JSON export match"
+  },
+  "limits": "Local checks only. CI configured but not claimed to have run before publication."
+}

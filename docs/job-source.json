@@ -1,0 +1,45 @@
+{
+  "id": "grafana-database",
+  "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6209461004",
+  "title": "Senior Backend Engineer - Databases - Analytics | Canada | Remote",
+  "employer": "Grafana Labs",
+  "location": "Canada remote; page also states interest in US/Canada applicants.",
+  "verified_on": "2026-11-29",
+  "status": "live official posting",
+  "historical": false,
+  "date_evidence": {
+    "first_published": "2026-09-28T06:20:02-04:00",
+    "updated_at": "2026-11-25T09:40:12-05:00",
+    "created_at": null,
+    "meaning": "Publisher API timestamps; update time is not original publication time. Current availability verified separately."
+  },
+  "verification": {
+    "primary_api": "https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs/6209461004",
+    "api_http_status": 200,
+    "api_response_sha256": "7120f312146ab971ad870ca3c92f4db684e8f656779b182cedf072d469e855b5",
+    "web_check": "Full official page and application fields rendered",
+    "apply_url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6209461004",
+    "application_form_observed": true
+  },
+  "skills": [
+    "database ingestion",
+    "query planning/execution",
+    "storage/data formats",
+    "tenant isolation and quotas",
+    "API/service boundaries",
+    "metrics/logs/traces"
+  ],
+  "seniority_scope": "Senior stretch role; not a claimed entry-level match.",
+  "responsibility_summary": "Build and operate database components, governed retrieval interfaces and reliable multi-tenant service foundations.",
+  "project_choices_not_employer_claims": true,
+  "project_mapping": {
+    "query planning and execution": "Actual SQLite/DuckDB plans, typed result comparison, repeated measurements and explicit bounds",
+    "data ingestion and formats": "Pinned public CSV, exact scaled integers, checked dual-engine import and independent full-row verification",
+    "reliable services": "Durable request receipts, transactional lifecycle, cancellation publication fence, owned worker process, parent-death and restart drill"
+  },
+  "scope_limits": [
+    "Senior stretch reference, not a junior eligibility claim",
+    "Python orchestration of embedded engines; no Go/C++/Rust implementation claim",
+    "No employer data, Grafana product integration, distributed database, cloud tenancy or production benchmark claim"
+  ]
+}

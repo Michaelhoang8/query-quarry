@@ -1,0 +1,43 @@
+{
+  "dataset": "City of Calgary Building Permits",
+  "dataset_id": "c2es-76ed",
+  "source_page": "https://data.calgary.ca/Business-and-Economic-Activity/Building-Permits/c2es-76ed",
+  "source_url": "https://data.calgary.ca/resource/c2es-76ed.csv?%24select=permitnum%2Cstatuscurrent%2Capplieddate%2Cissueddate%2Ccompleteddate%2Cpermittype%2Cpermitclassgroup%2Cworkclassgroup%2Ccommunitycode%2Ccommunityname%2Chousingunits%2Cestprojectcost%2Ctotalsqft&%24where=applieddate+%3E%3D+%272000-01-01T00%3A00%3A00%27+AND+applieddate+%3C+%272026-01-01T00%3A00%3A00%27&%24order=permitnum&%24limit=600000",
+  "query": {
+    "$select": "permitnum,statuscurrent,applieddate,issueddate,completeddate,permittype,permitclassgroup,workclassgroup,communitycode,communityname,housingunits,estprojectcost,totalsqft",
+    "$where": "applieddate >= '2000-01-01T00:00:00' AND applieddate < '2026-01-01T00:00:00'",
+    "$order": "permitnum",
+    "$limit": "600000"
+  },
+  "retrieved_at_utc": "2026-11-29T18:31:10.223258+00:00",
+  "headers": {
+    "Content-Type": "text/csv; charset=UTF-8",
+    "ETag": "W/\"Z29sZi4xMTQ1M184XzgzMzlqQzUzTldaYzB0N3AxT3U2UnI3SWdyYjRwY1E---gzipcVLq0JPNzVrgAZo0Dg3wj_7UdKA--gzip--gzip\"",
+    "Last-Modified": "Sat, 28 Nov 2026 19:04:04 GMT"
+  },
+  "rows": 475418,
+  "columns": [
+    "permitnum",
+    "statuscurrent",
+    "applieddate",
+    "issueddate",
+    "completeddate",
+    "permittype",
+    "permitclassgroup",
+    "workclassgroup",
+    "communitycode",
+    "communityname",
+    "housingunits",
+    "estprojectcost",
+    "totalsqft"
+  ],
+  "raw_bytes": 93655935,
+  "raw_sha256": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
+  "gzip_bytes": 9254692,
+  "gzip_sha256": "964f964d8482c03cdf4ac554e4cb02d0c47bb0db6d79490c1eb03e51b395861e",
+  "scope": "One projected response, all returned permits applied from 2000 through 2025; statuses are as published at retrieval, not historical status snapshots.",
+  "license": "Open Government Licence \u2013 City of Calgary, version 2.1",
+  "license_url": "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa",
+  "attribution": "Contains information licensed under the Open Government Licence \u2013 City of Calgary.",
+  "endorsement": "The City of Calgary does not endorse this independent project."
+}

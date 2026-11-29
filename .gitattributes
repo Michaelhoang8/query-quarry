@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.gz -text
+*.jpg -text
+*.png -text
+*.mp4 -text

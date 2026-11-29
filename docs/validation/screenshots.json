@@ -1,0 +1,112 @@
+{
+  "format": "quarry-browser-captures-v1",
+  "recorded_at_utc": "2026-11-29T19:17:08.851293+00:00",
+  "timestamp_meaning": "Filesystem save time; not independent camera acquisition metadata.",
+  "screenshots": [
+    {
+      "path": "docs/screenshots/column-store.jpg",
+      "sha256": "7cc5c450451f16deeb3cd06f95fdf0cfc38f2bddb15194a919c81f72a5cca7e3",
+      "bytes": 113126,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:11:02.347818+00:00",
+      "workflow": "Changed right-hand engine to the actual DuckDB physical plan for the saved community experiment.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "docs/screenshots/indexed-query.jpg",
+      "sha256": "3d066c851f2b4922bfcfbc79a1e7c78b4633dd3edd5fd33b7c41ca638ae6bc79",
+      "bytes": 104497,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:11:02.195746+00:00",
+      "workflow": "Root executed Community index review as experiment #7; compared primary-key SQLite and the selected covering index on 25 real permit rows.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "docs/screenshots/measurements.jpg",
+      "sha256": "41214b4f43c56a12ee5b513b26dbbeac45392d8bc0889ecaee819444e58eaca8",
+      "bytes": 91835,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:11:24.004049+00:00",
+      "workflow": "Inspected the actual five-sample local timing strip, setup cost and typed row preview.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "sha256": "efac1c8fe17b168b61a0655632fa76a3fc28ef9b3ff79a973de975e70761fb2c",
+      "bytes": 33014,
+      "width": 375,
+      "height": 812,
+      "saved_file_mtime_utc": "2026-11-29T19:12:09.354020+00:00",
+      "workflow": "Narrow viewport 390x844; document measured 375 px wide, no horizontal page overflow.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "path": "docs/screenshots/source.jpg",
+      "sha256": "13e995aedf1f70aec9b324eefa891c16c51776339dfcfe0a55f4382296daa84f",
+      "bytes": 80540,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:11:24.342248+00:00",
+      "workflow": "Opened the source/schema drawer with pinned publisher provenance and retained source exceptions.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "docs/screenshots/typed-difference.jpg",
+      "sha256": "abb195d35f423bfbf948803529e9df98ad32ed24ce26943a9eccabc210e90b17",
+      "bytes": 81363,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:13:19.816370+00:00",
+      "workflow": "Opened saved integer-division example #3 and inspected paired typed values with corrected Ordered rows wording.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "path": "docs/screenshots/write-cost.jpg",
+      "sha256": "ab3d9f49e2fbdac9f31a46cf56cb3295650058de8b9abbd22c1724a6b5d15546",
+      "bytes": 121054,
+      "width": 1425,
+      "height": 990,
+      "saved_file_mtime_utc": "2026-11-29T19:11:35.695630+00:00",
+      "workflow": "Opened saved write experiment #5 and restored 200-row inputs; inspected five verified copied rollback/commit trials.",
+      "capture_tool": "CUA browser screenshot",
+      "requested_viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  ],
+  "downloaded_json": {
+    "path": "docs/validation/browser-export.json",
+    "sha256": "311777111843fb05fb1f63143516d89e7cce4f9081d9d60bc8e5373513f7fa36",
+    "experiment_id": "37eab2f1-453a-418d-8904-cd5c27bea348",
+    "matched_live_catalog_exactly": true
+  },
+  "scope": "Actual local browser interactions by root reviewer using CUA. Desktop/mobile screenshots are not synthetic mockups. Core automated checks are recorded separately."
+}

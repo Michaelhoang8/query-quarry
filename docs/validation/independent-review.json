@@ -1,0 +1,33 @@
+{
+  "review": "independent-query-quarry-core",
+  "reviewed_at": "2026-11-29",
+  "reviewer": "analytics_engineering",
+  "scope": [
+    "SQL AST and actual-engine read boundaries",
+    "typed complete-result equivalence",
+    "interrupt/cancel/recovery publication fences",
+    "worker process ownership",
+    "source and prepared-file provenance"
+  ],
+  "finding": {
+    "issue": "Decimal context rounded long fractional tails before integral scaling validation",
+    "reproduced_inputs": [
+      "1.000000000000000000000000000001",
+      "90071992547409.910000000000000001"
+    ],
+    "status": "fixed by owner using exact coefficient/exponent integer scaling; independent rejection probes pass"
+  },
+  "execution": {
+    "command": ".runtime/venv/Scripts/python.exe -B -m unittest discover -s tests -v",
+    "passed": 29,
+    "duration_seconds": 3.006,
+    "independent_timing_reconciliation": {
+      "experiments": 6,
+      "variants": 18,
+      "samples": 90,
+      "median_min_max": "all exact"
+    }
+  },
+  "remaining_findings": [],
+  "limits": "Read-only source review and temporary-fixture execution. No live database access or edits; reviewer did not execute parent-death/restart drill or browser QA."
+}

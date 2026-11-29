@@ -1,0 +1,21 @@
+{
+  "format": "quarry-recovery-v1",
+  "passed": true,
+  "source_sha256": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
+  "kill_phase": {
+    "phase": "query",
+    "variant": "sqlite_scan",
+    "repetition": 0
+  },
+  "pre_restart_status": "running",
+  "post_restart_status": "interrupted",
+  "parent_death_worker_exit_observed_ms": 20.472000003792346,
+  "interrupted_request_replayed_without_new_job": true,
+  "concurrent_requests": 12,
+  "created_experiments": 1,
+  "idempotent_replays": 11,
+  "subsequent_query_equal_across_engines": true,
+  "running_cancel_fenced_result": true,
+  "source_database_hashes_unchanged": true,
+  "scope": "Actual local process termination during the query phase. Parent stdin EOF stops its owned worker. This is not power-loss, filesystem corruption or hardware fsync testing."
+}

@@ -1,0 +1,10 @@
+{
+  "format": "quarry-independent-reference-v1",
+  "source_sha256": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
+  "canonical_sha256": "2b8f0a502a016fa8f24779e23a0f65e39ddb1112fbccf2c4b1da51b317469e76",
+  "rows_independently_normalized": 475418,
+  "engine_results_or_write_trials_checked": 30,
+  "cases": 6,
+  "passed": true,
+  "scope": "Independent Python standard-library CSV calculations; full canonical row digest plus all five read cases across three engines and all fifteen write-trial row hashes. No timing ranking asserted."
+}

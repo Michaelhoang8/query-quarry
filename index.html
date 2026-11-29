@@ -3,110 +3,196 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Query Quarry — SQLite index lab</title>
+    <title>Query Quarry — execution plans</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <header>
-      <h1>Query Quarry</h1>
-      <span id="version">SQLite</span>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Query Quarry home"
+        ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>query<br />quarry<span
+          class="edition"
+          >02</span
+        ></a
+      >
+      <div class="dataset-heading">
+        <span class="eyebrow">SOURCE / CALGARY OPEN DATA</span><strong>Building permits</strong
+        ><span id="dataset-caption">Opening verified workspace…</span>
+      </div>
+      <nav>
+        <button id="source-open">Source & schema</button
+        ><button id="history-open">Experiments <span id="history-count">0</span></button>
+      </nav>
     </header>
     <main>
-      <div class="workbench">
-        <section>
-          <div class="editor-head">
-            <h2>SQL workspace</h2>
-            <select id="example" aria-label="Query example">
-              <option value="customer">Customer order history</option>
-              <option value="status">Status and date filter</option>
-              <option value="amount">High-value orders</option>
-              <option value="join">Regional aggregation</option>
-            </select>
+      <div class="workspace-heading">
+        <h1>Execution plans<span>.</span></h1>
+        <div class="workspace-status">
+          <i id="connection-dot"></i><span id="connection">Connecting</span>
+        </div>
+      </div>
+      <div class="bench">
+        <section class="editor-panel" aria-labelledby="editor-title">
+          <div class="section-heading">
+            <h2 id="editor-title">Query</h2>
+            <select id="example" aria-label="Load query example"></select>
           </div>
-          <div class="sql-shell">
-            <pre id="line-numbers" aria-hidden="true"></pre>
-            <textarea
-              id="sql"
-              aria-label="SQL query"
-              spellcheck="false"
-              rows="8"
-              maxlength="4000"
-            ></textarea>
+          <label class="name-label" for="experiment-name">EXPERIMENT NAME</label
+          ><input id="experiment-name" maxlength="100" autocomplete="off" />
+          <div id="read-fields">
+            <div class="sql-shell">
+              <pre id="line-numbers" aria-hidden="true"></pre>
+              <textarea
+                id="sql"
+                spellcheck="false"
+                aria-label="SQL query"
+                maxlength="8192"
+              ></textarea>
+            </div>
+            <details class="parameters" open>
+              <summary>Bound parameters <span>$name</span></summary>
+              <label class="parameter-label" for="parameters">Named parameter values (JSON)</label>
+              <textarea
+                id="parameters"
+                aria-label="Named parameters as JSON"
+                spellcheck="false"
+                rows="3"
+              ></textarea>
+            </details>
           </div>
-          <details>
-            <summary>Named parameters</summary>
-            <textarea
-              id="parameters"
-              aria-label="Parameters JSON"
-              spellcheck="false"
-              rows="4"
-            ></textarea>
-            <p class="hint">
-              Use :name in SQL and a JSON object here. Values are bound separately from the
-              statement.
-            </p>
-          </details>
-          <div class="actions">
-            <button id="run" class="primary">Run comparison</button
-            ><button id="save">Save experiment</button
-            ><label class="file"
-              >Open experiment<input id="import" type="file" accept=".json,application/json"
+          <div id="write-fields" hidden>
+            <div class="write-spec">
+              <span>DISPOSABLE COPY</span><strong>UPDATE permits</strong
+              ><code>SET cost_cents = cost_cents + 1</code>
+              <p>
+                The first non-null cost rows, ordered by row ID. Rollback and exact committed values
+                are checked in each trial.
+              </p>
+            </div>
+            <label class="batch-label"
+              >Rows per transaction
+              <input id="batch-size" type="number" min="1" max="1000" value="200"
             /></label>
           </div>
-        </section>
-        <aside>
-          <h2>Candidate indexes</h2>
-          <p class="hint">
-            The baseline has primary keys only. Add secondary indexes to the comparison database.
-          </p>
-          <div id="indexes"></div>
-          <details>
-            <summary>Fixture schema</summary>
-            <pre id="schema"></pre>
-          </details>
-          <details>
-            <summary>Available SQL functions</summary>
-            <p id="functions" class="hint"></p>
-          </details>
-          <p class="hint">
-            Single read-only statement. Automatic indexes are disabled in both variants. Each run
-            uses fresh in-memory databases.
-          </p>
-        </aside>
-      </div>
-      <p id="status" role="status">Loading query lab…</p>
-      <section id="results" hidden>
-        <nav class="result-tabs" aria-label="Query output">
-          <button data-output="plans" aria-pressed="true">Execution plans</button
-          ><button data-output="rows" aria-pressed="false">Result rows</button>
-        </nav>
-        <div id="plans-view">
-          <div id="plans" class="plans"></div>
-          <p id="equality" class="equality"></p>
-          <details>
-            <summary>Measurement notes</summary>
-            <p class="hint">
-              One warm-up, then three monitored execute-and-fetch runs per variant. Median timing
-              covers at most 101 rows fetched; only 100 are displayed. VM work is an estimate in
-              1,000-instruction increments. Setup and index construction are excluded from query
-              timing. Progress monitoring adds overhead, and timing varies by host. These are
-              illustrative local measurements.
-            </p>
-          </details>
-        </div>
-        <div id="rows-view" hidden>
-          <div class="result-head">
-            <h2>Result preview</h2>
-            <select id="variant" aria-label="Result variant">
-              <option value="indexed">With selected indexes</option>
-              <option value="baseline">Baseline</option></select
-            ><button id="csv">CSV preview</button><button id="report">JSON report</button>
+          <fieldset id="indexes"><legend>SQLite index candidates</legend></fieldset>
+          <div class="run-controls">
+            <label
+              >Repetitions
+              <select id="runs">
+                <option>3</option>
+                <option selected>5</option>
+                <option>7</option>
+              </select></label
+            ><button id="run" class="primary">Run experiment</button>
           </div>
-          <p id="row-status" class="hint"></p>
-          <div class="scroll"><table id="table"></table></div>
+          <div id="pending-retry" hidden>
+            <p>The last submission has no confirmed response.</p>
+            <button id="retry">Retry the same request</button
+            ><button id="discard">Discard local retry</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite">
+            Queries execute locally against the pinned public dataset.
+          </p>
+        </section>
+        <section class="plan-panel" aria-labelledby="plans-title">
+          <div class="section-heading">
+            <h2 id="plans-title">Plan comparison</h2>
+            <span class="plan-key"><i></i> Physical operators</span>
+          </div>
+          <div class="experiment-toolbar">
+            <div>
+              <span id="active-status" class="state">NOT RUN</span
+              ><strong id="active-name">No saved result selected</strong>
+            </div>
+            <button id="cancel" hidden>Cancel run</button
+            ><button id="restore" disabled>Load inputs</button
+            ><button id="export" disabled>Export JSON</button>
+          </div>
+          <div id="result-binding" class="binding">
+            A result stays bound to its submitted SQL, parameters and source bytes.
+          </div>
+          <div class="plan-selectors">
+            <label
+              >LEFT<select id="left-variant">
+                <option value="sqlite_scan">SQLite · primary keys</option>
+                <option value="sqlite_indexed">SQLite · selected indexes</option>
+                <option value="duckdb">DuckDB · column store</option>
+              </select></label
+            ><span aria-hidden="true">⇄</span
+            ><label
+              >RIGHT<select id="right-variant">
+                <option value="sqlite_indexed">SQLite · selected indexes</option>
+                <option value="duckdb">DuckDB · column store</option>
+                <option value="sqlite_scan">SQLite · primary keys</option>
+              </select></label
+            >
+          </div>
+          <div class="plan-pair">
+            <div id="left-plan" class="plan-tree">
+              <p class="empty">Run a query to inspect its actual execution plan.</p>
+            </div>
+            <div id="right-plan" class="plan-tree">
+              <p class="empty">SQLite EXPLAIN QUERY PLAN<br />DuckDB physical plan JSON</p>
+            </div>
+          </div>
+          <div class="agreement" id="agreement">
+            <span class="agreement-icon">—</span>
+            <div>
+              <strong>Results not compared yet</strong
+              ><span>Full typed rows are compared before any equality claim.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="measurement-panel" aria-labelledby="timing-title">
+        <div class="section-heading">
+          <h2 id="timing-title">Measurements</h2>
+          <span id="timing-region">EXECUTE + FETCH + ENCODE / MILLISECONDS</span>
+        </div>
+        <div id="timings" class="timing-rows">
+          <p class="empty">Measured repetitions and setup costs will appear here.</p>
+        </div>
+        <details id="conditions">
+          <summary>Measurement conditions</summary>
+          <p id="conditions-text">
+            The OS file cache is not cleared. Copies and index setup are outside the timed query
+            region. These measurements describe this local workload.
+          </p>
+        </details>
+      </section>
+      <section class="results-panel" aria-labelledby="rows-title">
+        <div class="section-heading">
+          <h2 id="rows-title">Results</h2>
+          <span id="row-caption">No result</span>
+        </div>
+        <div class="result-tabs">
+          <button class="selected" data-view="preview">Row preview</button
+          ><button data-view="difference">Typed differences</button
+          ><button data-view="events">Run events</button
+          ><button data-view="request">Saved inputs</button>
+        </div>
+        <div id="result-content" class="result-content">
+          <p class="empty">Select a completed experiment to inspect its data.</p>
         </div>
       </section>
+      <footer>
+        <span
+          >Contains information licensed under the
+          <a
+            href="https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa"
+            target="_blank"
+            rel="noreferrer"
+            >Open Government Licence – City of Calgary</a
+          >.</span
+        ><span>LOCAL EXPERIMENT / NOT A DATABASE RANKING</span>
+      </footer>
     </main>
+    <dialog id="drawer">
+      <div class="drawer-heading">
+        <h2 id="drawer-title"></h2>
+        <button id="drawer-close" aria-label="Close panel">Close ×</button>
+      </div>
+      <div id="drawer-content"></div>
+    </dialog>
   </body>
 </html>

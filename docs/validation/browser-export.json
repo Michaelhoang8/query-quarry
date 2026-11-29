@@ -1,0 +1,1476 @@
+{
+  "sequence": 7,
+  "id": "37eab2f1-453a-418d-8904-cd5c27bea348",
+  "request_key": "819e414e-1198-4e6e-9024-2787561ff641",
+  "fingerprint": "409bad6e5e9cd9ccb3a72437381001345a8f1fabad6c8b983fe5e944b1668dbd",
+  "request": {
+    "indexes": [
+      "community_date"
+    ],
+    "kind": "read",
+    "name": "Community index review",
+    "parameters": {
+      "community": "BLN",
+      "since": "2020-01-01"
+    },
+    "request_key": "819e414e-1198-4e6e-9024-2787561ff641",
+    "runs": 5,
+    "sql": "SELECT permit_id, applied_date, cost_cents\nFROM permits\nWHERE community_code = $community\n  AND applied_date >= $since\nORDER BY applied_date, permit_id\nLIMIT 25"
+  },
+  "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
+  "status": "completed",
+  "created": "2026-11-29T19:07:47.568372+00:00",
+  "started": "2026-11-29T19:07:47.573521+00:00",
+  "finished": "2026-11-29T19:07:48.907341+00:00",
+  "result": {
+    "comparisons": {
+      "duckdb": {
+        "columns_equal": true,
+        "left_only_count": 0,
+        "left_only_examples": [],
+        "ordered_equal": true,
+        "right_only_count": 0,
+        "right_only_examples": [],
+        "typed_multiset_equal": true,
+        "verdict": "equal"
+      },
+      "sqlite_indexed": {
+        "columns_equal": true,
+        "left_only_count": 0,
+        "left_only_examples": [],
+        "ordered_equal": true,
+        "right_only_count": 0,
+        "right_only_examples": [],
+        "typed_multiset_equal": true,
+        "verdict": "equal"
+      }
+    },
+    "host": {
+      "logical_cpus": 12,
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+      "python": "3.13.17",
+      "release": "11",
+      "system": "Windows"
+    },
+    "kind": "read",
+    "measurement": {
+      "cache_scope": "One connection per variant; warm repeat executions. OS file cache is not cleared. Copies, indexes and ANALYZE are excluded and reported separately.",
+      "comparison": "Exact typed row multiset with case-sensitive output column labels; ordered equality is separate. No numeric rounding or tolerance hides engine differences.",
+      "measured_runs": 5,
+      "order": [
+        "sqlite_scan",
+        "sqlite_indexed",
+        "duckdb"
+      ],
+      "per_query_seconds": 2,
+      "preview_rows": 100,
+      "result_byte_cap": 4194304,
+      "result_row_cap": 20000,
+      "timed_region": "execute, fetch and typed row encoding; digest calculation excluded",
+      "warmups": 1
+    },
+    "source": {
+      "canonical_sha256": "2b8f0a502a016fa8f24779e23a0f65e39ddb1112fbccf2c4b1da51b317469e76",
+      "rows": 475418,
+      "sha256": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc"
+    },
+    "variants": {
+      "duckdb": {
+        "error": null,
+        "max_ms": 2.559899992775172,
+        "median_ms": 2.238099987152964,
+        "min_ms": 2.1781999967060983,
+        "plan": {
+          "format": "duckdb_physical_json",
+          "nodes": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "extra_info": {
+                                    "Estimated Cardinality": "475418",
+                                    "Filters": "optional: (community_code = 'BLN')",
+                                    "Projections": [
+                                      "applied_date",
+                                      "permit_id",
+                                      "cost_cents"
+                                    ],
+                                    "Table": "columnstore.main.permits",
+                                    "Type": "Sequential Scan"
+                                  },
+                                  "name": "SEQ_SCAN"
+                                },
+                                {
+                                  "children": [
+                                    {
+                                      "children": [
+                                        {
+                                          "children": [],
+                                          "extra_info": {
+                                            "Estimated Cardinality": "1629",
+                                            "Filters": [
+                                              "(community_code = 'BLN')",
+                                              "((applied_date >= '2020-01-01') AND optional: Dynamic Filter (applied_date))"
+                                            ],
+                                            "Projections": [
+                                              "applied_date",
+                                              "permit_id"
+                                            ],
+                                            "Table": "columnstore.main.permits",
+                                            "Type": "Sequential Scan"
+                                          },
+                                          "name": "SEQ_SCAN"
+                                        }
+                                      ],
+                                      "extra_info": {
+                                        "Estimated Cardinality": "1629",
+                                        "Projections": [
+                                          "permit_id",
+                                          "applied_date",
+                                          "rowid"
+                                        ]
+                                      },
+                                      "name": "PROJECTION"
+                                    }
+                                  ],
+                                  "extra_info": {
+                                    "Estimated Cardinality": "25",
+                                    "Order By": [
+                                      "applied_date ASC",
+                                      "permit_id ASC"
+                                    ],
+                                    "Top": "25"
+                                  },
+                                  "name": "TOP_N"
+                                }
+                              ],
+                              "extra_info": {
+                                "Conditions": "rowid = rowid",
+                                "Estimated Cardinality": "475418",
+                                "Join Type": "SEMI"
+                              },
+                              "name": "HASH_JOIN"
+                            }
+                          ],
+                          "extra_info": {
+                            "Estimated Cardinality": "475418",
+                            "Projections": [
+                              "permit_id",
+                              "applied_date",
+                              "cost_cents"
+                            ]
+                          },
+                          "name": "PROJECTION"
+                        }
+                      ],
+                      "extra_info": {
+                        "Estimated Cardinality": "475418",
+                        "Projections": [
+                          "__internal_compress_string_uhugeint(#0)",
+                          "__internal_compress_string_uhugeint(#1)",
+                          "#2"
+                        ]
+                      },
+                      "name": "PROJECTION"
+                    }
+                  ],
+                  "extra_info": {
+                    "Estimated Cardinality": "475418",
+                    "Order By": [
+                      "applied_date ASC",
+                      "permit_id ASC"
+                    ]
+                  },
+                  "name": "ORDER_BY"
+                }
+              ],
+              "extra_info": {
+                "Estimated Cardinality": "475418",
+                "Projections": [
+                  "__internal_decompress_string(#0)",
+                  "__internal_decompress_string(#1)",
+                  "#2"
+                ]
+              },
+              "name": "PROJECTION"
+            }
+          ]
+        },
+        "result": {
+          "columns": [
+            "permit_id",
+            "applied_date",
+            "cost_cents"
+          ],
+          "complete": true,
+          "encoded_bytes": 1684,
+          "milliseconds": 2.1807000157423317,
+          "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "preview": [
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00059"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-03"
+              },
+              {
+                "type": "integer",
+                "value": "50000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00265"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-09"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00358"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-12"
+              },
+              {
+                "type": "integer",
+                "value": "8009600"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00408"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-13"
+              },
+              {
+                "type": "integer",
+                "value": "2000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00429"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-14"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00573"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-16"
+              },
+              {
+                "type": "integer",
+                "value": "1750000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00671"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-20"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00728"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-21"
+              },
+              {
+                "type": "integer",
+                "value": "10000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00796"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "1000000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00832"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "5000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00901"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-24"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01000"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "15000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01014"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "95000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01026"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "40000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01031"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01037"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "26400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01060"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01094"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01243"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-03"
+              },
+              {
+                "type": "integer",
+                "value": "10400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01364"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-05"
+              },
+              {
+                "type": "integer",
+                "value": "400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01469"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-06"
+              },
+              {
+                "type": "integer",
+                "value": "40003875"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01528"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01540"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "6000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01543"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "35000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01546"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ]
+          ],
+          "row_count": 25
+        },
+        "samples": [
+          {
+            "milliseconds": 2.5403000181540847,
+            "sqlite_vm_steps_estimate": null
+          },
+          {
+            "milliseconds": 2.559899992775172,
+            "sqlite_vm_steps_estimate": null
+          },
+          {
+            "milliseconds": 2.238099987152964,
+            "sqlite_vm_steps_estimate": null
+          },
+          {
+            "milliseconds": 2.1781999967060983,
+            "sqlite_vm_steps_estimate": null
+          },
+          {
+            "milliseconds": 2.1807000157423317,
+            "sqlite_vm_steps_estimate": null
+          }
+        ],
+        "setup": {
+          "allocated_index_bytes": 0,
+          "config": {
+            "allow_community_extensions": "false",
+            "allow_extension_repositories": "forbidden",
+            "allow_unsigned_extensions": "false",
+            "autoinstall_known_extensions": "false",
+            "autoload_known_extensions": "false",
+            "enable_external_access": "false",
+            "max_temp_directory_size": "0B",
+            "memory_limit": "128MB",
+            "threads": "1"
+          },
+          "copy_ms": 5.552100017666817,
+          "index_build_ms": 0,
+          "version": "2.0.1"
+        },
+        "stable": true,
+        "variant": "duckdb"
+      },
+      "sqlite_indexed": {
+        "error": null,
+        "max_ms": 0.18799997633323073,
+        "median_ms": 0.17889996524900198,
+        "min_ms": 0.14080002438277006,
+        "plan": {
+          "format": "sqlite_eqp",
+          "nodes": [
+            {
+              "detail": "SEARCH permits USING COVERING INDEX idx_community_date (community_code=? AND applied_date>?)",
+              "id": 4,
+              "parent": 0
+            }
+          ]
+        },
+        "result": {
+          "columns": [
+            "permit_id",
+            "applied_date",
+            "cost_cents"
+          ],
+          "complete": true,
+          "encoded_bytes": 1684,
+          "milliseconds": 0.14080002438277006,
+          "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "preview": [
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00059"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-03"
+              },
+              {
+                "type": "integer",
+                "value": "50000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00265"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-09"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00358"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-12"
+              },
+              {
+                "type": "integer",
+                "value": "8009600"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00408"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-13"
+              },
+              {
+                "type": "integer",
+                "value": "2000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00429"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-14"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00573"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-16"
+              },
+              {
+                "type": "integer",
+                "value": "1750000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00671"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-20"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00728"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-21"
+              },
+              {
+                "type": "integer",
+                "value": "10000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00796"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "1000000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00832"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "5000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00901"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-24"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01000"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "15000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01014"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "95000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01026"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "40000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01031"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01037"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "26400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01060"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01094"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01243"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-03"
+              },
+              {
+                "type": "integer",
+                "value": "10400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01364"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-05"
+              },
+              {
+                "type": "integer",
+                "value": "400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01469"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-06"
+              },
+              {
+                "type": "integer",
+                "value": "40003875"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01528"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01540"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "6000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01543"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "35000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01546"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ]
+          ],
+          "row_count": 25
+        },
+        "samples": [
+          {
+            "milliseconds": 0.1471999567002058,
+            "sqlite_vm_steps_estimate": 0
+          },
+          {
+            "milliseconds": 0.18720002844929695,
+            "sqlite_vm_steps_estimate": 0
+          },
+          {
+            "milliseconds": 0.18799997633323073,
+            "sqlite_vm_steps_estimate": 0
+          },
+          {
+            "milliseconds": 0.17889996524900198,
+            "sqlite_vm_steps_estimate": 0
+          },
+          {
+            "milliseconds": 0.14080002438277006,
+            "sqlite_vm_steps_estimate": 0
+          }
+        ],
+        "setup": {
+          "allocated_index_bytes": 19218432,
+          "config": {
+            "automatic_index": false,
+            "cache_kib": 8192,
+            "journal_mode": "delete",
+            "statement_cache": 0,
+            "synchronous": "FULL"
+          },
+          "copy_ms": 24.073500011581928,
+          "index_build_ms": 289.8824000149034,
+          "version": "3.50.4"
+        },
+        "stable": true,
+        "variant": "sqlite_indexed"
+      },
+      "sqlite_scan": {
+        "error": null,
+        "max_ms": 74.16730001568794,
+        "median_ms": 66.31239998387173,
+        "min_ms": 56.91260000457987,
+        "plan": {
+          "format": "sqlite_eqp",
+          "nodes": [
+            {
+              "detail": "SCAN permits",
+              "id": 4,
+              "parent": 0
+            },
+            {
+              "detail": "USE TEMP B-TREE FOR ORDER BY",
+              "id": 21,
+              "parent": 0
+            }
+          ]
+        },
+        "result": {
+          "columns": [
+            "permit_id",
+            "applied_date",
+            "cost_cents"
+          ],
+          "complete": true,
+          "encoded_bytes": 1684,
+          "milliseconds": 57.718100026249886,
+          "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
+          "preview": [
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00059"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-03"
+              },
+              {
+                "type": "integer",
+                "value": "50000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00265"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-09"
+              },
+              {
+                "type": "integer",
+                "value": "1000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00358"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-12"
+              },
+              {
+                "type": "integer",
+                "value": "8009600"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00408"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-13"
+              },
+              {
+                "type": "integer",
+                "value": "2000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00429"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-14"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00573"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-16"
+              },
+              {
+                "type": "integer",
+                "value": "1750000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00671"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-20"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00728"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-21"
+              },
+              {
+                "type": "integer",
+                "value": "10000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00796"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "1000000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00832"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-23"
+              },
+              {
+                "type": "integer",
+                "value": "5000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-00901"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-24"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01000"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "15000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01014"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "95000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01026"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "40000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01031"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01037"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-28"
+              },
+              {
+                "type": "integer",
+                "value": "26400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01060"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01094"
+              },
+              {
+                "type": "text",
+                "value": "2020-01-29"
+              },
+              {
+                "type": "integer",
+                "value": "20000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01243"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-03"
+              },
+              {
+                "type": "integer",
+                "value": "10400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01364"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-05"
+              },
+              {
+                "type": "integer",
+                "value": "400000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01469"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-06"
+              },
+              {
+                "type": "integer",
+                "value": "40003875"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01528"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "500000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01540"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "6000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01543"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "integer",
+                "value": "35000000"
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "BP2020-01546"
+              },
+              {
+                "type": "text",
+                "value": "2020-02-07"
+              },
+              {
+                "type": "null",
+                "value": null
+              }
+            ]
+          ],
+          "row_count": 25
+        },
+        "samples": [
+          {
+            "milliseconds": 67.29619996622205,
+            "sqlite_vm_steps_estimate": 1446000
+          },
+          {
+            "milliseconds": 74.16730001568794,
+            "sqlite_vm_steps_estimate": 1446000
+          },
+          {
+            "milliseconds": 66.31239998387173,
+            "sqlite_vm_steps_estimate": 1446000
+          },
+          {
+            "milliseconds": 56.91260000457987,
+            "sqlite_vm_steps_estimate": 1446000
+          },
+          {
+            "milliseconds": 57.718100026249886,
+            "sqlite_vm_steps_estimate": 1446000
+          }
+        ],
+        "setup": {
+          "allocated_index_bytes": 0,
+          "config": {
+            "automatic_index": false,
+            "cache_kib": 8192,
+            "journal_mode": "delete",
+            "statement_cache": 0,
+            "synchronous": "FULL"
+          },
+          "copy_ms": 25.648599956184626,
+          "index_build_ms": 0.002800021320581436,
+          "version": "3.50.4"
+        },
+        "stable": true,
+        "variant": "sqlite_scan"
+      }
+    }
+  },
+  "error": null,
+  "events": [
+    {
+      "at": "2026-11-29T19:07:47.568424+00:00",
+      "status": "queued",
+      "detail": "Accepted with immutable source and request fingerprint"
+    },
+    {
+      "at": "2026-11-29T19:07:47.573578+00:00",
+      "status": "running",
+      "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
+    },
+    {
+      "at": "2026-11-29T19:07:48.907614+00:00",
+      "status": "completed",
+      "detail": "Complete worker artifact published atomically"
+    }
+  ]
+}

@@ -49,7 +49,8 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.request('/api/catalog', headers={'Host': 'evil.invalid'})[0], 400)
         self.assertEqual(self.request('/api/catalog', headers={'Origin': 'https://evil.invalid'})[0], 403)
         self.assertEqual(self.request('/api/catalog', headers={'Sec-Fetch-Site': 'cross-site'})[0], 403)
-        for path in ['/.git/config', '/engine.py', '/../run.py']:
+        for path in ['/.git/config', '/engine.py', '/../run.py', '/.runtime/demo/experiments.sqlite',
+                     '/data/calgary-permits.csv.gz', '/quarry/store.py', '/docs/validation/experiments.json']:
             self.assertEqual(self.request(path)[0], 404)
         status, body, headers = self.request('/api/catalog', method='HEAD')
         self.assertEqual(status, 200)
