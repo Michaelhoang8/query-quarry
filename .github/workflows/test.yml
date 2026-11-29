@@ -24,7 +24,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: node --check app.js
-      - run: python scripts/seed_demo.py --workspace .runtime/ci --output .runtime/ci-experiments.json
+      - run: python scripts/seed_demo.py --workspace .runtime/ci --output .runtime/ci-experiments.json --query-seconds 10
       - run: python scripts/verify_reference.py --report .runtime/ci-experiments.json --output .runtime/ci-reference.json
       - run: python scripts/validate_recovery.py --dataset .runtime/ci/dataset --output .runtime/ci-recovery.json
       - uses: actions/upload-artifact@v4
@@ -35,5 +35,6 @@ jobs:
             .runtime/ci-experiments.json
             .runtime/ci-reference.json
             .runtime/ci-recovery.json
+            .runtime/ci/failed-experiment.json
           include-hidden-files: true
           if-no-files-found: ignore

@@ -39,5 +39,7 @@
     },
     "scope": "Existing demo #7 indexed/column-store/measurement views, #3 typed difference, #5 copied-write row preview, and source modal. Retained earlier measurements shown; no new browser run or download claimed.",
     "capture_manifest": "screenshots.json"
-  }
+  },
+  "historical_scope": "This record describes the dark-only revision before the separate CI-budget correction.",
+  "later_ci_followup": "ci-budget.json records the bounded evidence-runner override; current experiments.json was regenerated in .runtime/ci-budget-final. The screenshots still show the earlier genuine demo runs."
 }

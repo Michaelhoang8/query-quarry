@@ -24,7 +24,7 @@ The exact same SQL text and named $parameters go to each engine. SQLGlot parses 
 
 SQLite additionally uses query_only, its authorizer, expression/column/length/attachment limits and a progress handler. DuckDB rechecks statement type, disables external access and extension loading, locks configuration, uses one thread, a 128 MB internal memory limit and no temp spilling. These settings are defense in depth for a **local trusted-user tool**, not an OS sandbox. The DuckDB limit does not cap total Python/process memory, result buffers or OS caches.
 
-A read is bounded by a two-second per-query interrupt, a SQLite VM-step ceiling and the worker's 90-second wall deadline. Interrupt timers are cancelled and joined before the next query can begin. Results stop after 20,000 rows or 4 MiB of typed row encoding. A clipped result is **inconclusive**, even when previews match.
+A browser read is bounded by a two-second per-query interrupt, a SQLite VM-step ceiling and the worker's 90-second wall deadline. Interrupt timers are cancelled and joined before the next query can begin. Results stop after 20,000 rows or 4 MiB of typed row encoding. A clipped result is **inconclusive**, even when previews match.
 
 Values are tagged as null, integer, float, decimal, boolean or text. Integers are decimal strings in exported cells, preserving values beyond JavaScript's safe integer range. Full bounded row multisets include duplicate multiplicity; column names are case-sensitive. Ordered equality refers to observed final result order, not a promise without ORDER BY. Repeated-run stability checks full typed multisets. No rounding/tolerance hides numeric differences.
 
@@ -43,3 +43,5 @@ The server binds loopback only and checks exact Host/Origin, rejects cross-site 
 Browser selection requests are generation-fenced. A saved result keeps its accepted inputs and source identity even while the editor changes. Unknown submission outcomes retain the exact body/key for a same-request retry in session storage. A new explicit run gets a new request key. Plans and source values are rendered as text, not HTML.
 
 The old /api/catalog and /api/compare routes retain the original synthetic SQLite exercise for compatibility; the rebuilt interface uses /api/workspace and durable /api/experiments. Legacy results are not mixed into the public-data catalog.
+
+The local evidence seeder can explicitly set a finite 2–10 second per-query budget; CI uses 10 to tolerate shared-runner scheduling. It passes the value to the single-job worker CLI and the report records it. This does not change the browser default or the worker wall-clock/VM-step bounds.

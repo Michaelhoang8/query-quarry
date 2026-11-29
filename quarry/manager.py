@@ -9,12 +9,14 @@ import time
 from pathlib import Path
 
 from .dataset import ROOT
+from .limits import DEFAULT_QUERY_SECONDS, query_budget
 
 JOB_SECONDS = 90
 
 
 class Manager:
-    def __init__(self, workspace, store):
+    def __init__(self, workspace, store, query_seconds=DEFAULT_QUERY_SECONDS):
+        self.query_seconds = query_budget(query_seconds)
         self.workspace = Path(workspace).resolve()
         self.store = store
         self.stop = threading.Event()
@@ -61,6 +63,8 @@ class Manager:
                     "quarry.worker",
                     "--input",
                     str(directory / "input.json"),
+                    "--query-seconds",
+                    str(self.query_seconds),
                 ],
                 cwd=ROOT,
                 stdin=subprocess.PIPE,

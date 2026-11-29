@@ -12,17 +12,19 @@ from quarry.catalog import EXAMPLES
 from quarry.dataset import ROOT, prepare
 from quarry.locking import WorkspaceLock
 from quarry.manager import Manager
+from quarry.limits import DEFAULT_QUERY_SECONDS, query_budget
 from quarry.store import Store
 
 
-def seed(workspace, output=None):
+def seed(workspace, output=None, query_seconds=DEFAULT_QUERY_SECONDS):
+    query_seconds = query_budget(query_seconds)
     workspace = Path(workspace)
     if (workspace / "experiments.sqlite").exists():
         raise ValueError("Demo catalog already exists; choose a new directory")
     with WorkspaceLock(workspace):
         manifest = prepare(workspace)
         store = Store(workspace, manifest["source_sha256"])
-        manager = Manager(workspace, store)
+        manager = Manager(workspace, store, query_seconds=query_seconds)
         reports = []
         try:
             for example in EXAMPLES[1:] + EXAMPLES[:1]:
@@ -39,7 +41,22 @@ def seed(workspace, output=None):
                     variant["error"]
                     for variant in report["result"]["variants"].values()
                 ):
-                    raise AssertionError(json.dumps(report, indent=2))
+                    failure = workspace / "failed-experiment.json"
+                    failure.write_text(
+                        json.dumps(report, indent=2) + "\n",
+                        encoding="utf-8",
+                        newline="\n",
+                    )
+                    errors = {
+                        key: variant.get("error")
+                        for key, variant in (report.get("result") or {})
+                        .get("variants", {})
+                        .items()
+                    }
+                    raise AssertionError(
+                        f"{example['id']}: {report['status']}; engine errors={errors}; "
+                        f"complete failed artifact: {failure}"
+                    )
                 reports.append({"example": example["id"], **report})
                 print(example["id"] + ": " + report["status"], flush=True)
         finally:
@@ -80,5 +97,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=ROOT / ".runtime" / "demo")
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--query-seconds", type=query_budget, default=DEFAULT_QUERY_SECONDS
+    )
     args = parser.parse_args()
-    seed(args.workspace, args.output)
+    seed(args.workspace, args.output, args.query_seconds)

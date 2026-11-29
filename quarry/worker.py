@@ -9,6 +9,8 @@ from pathlib import Path
 
 from .dataset import verify_prepared
 from .execution import read_experiment, write_experiment
+from . import execution
+from .limits import DEFAULT_QUERY_SECONDS, query_budget
 
 
 def parent_watch():
@@ -21,7 +23,13 @@ def parent_watch():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument(
+        "--query-seconds", type=query_budget, default=DEFAULT_QUERY_SECONDS
+    )
     args = parser.parse_args()
+    # This owned process executes one job. The recorded measurement includes its
+    # explicit budget; no environment override changes the browser's default.
+    execution.QUERY_SECONDS = args.query_seconds
     threading.Thread(target=parent_watch, daemon=True).start()
     spec = json.loads(args.input.read_text(encoding="utf-8"))
     dataset = Path(spec["dataset"])

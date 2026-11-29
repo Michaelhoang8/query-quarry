@@ -1,0 +1,19 @@
+{
+  "trigger": "Windows Python 3.13 CI run 46307566654; SQLite selected-index annual repetition interrupted by the 2-second wall limit. Other successful samples did not show semantic disagreement.",
+  "ci_run_url": "https://github.com/Michaelhoang8/query-quarry/actions/runs/46307566654",
+  "browser_default_seconds": 2,
+  "ci_explicit_seconds": 10,
+  "allowed_evidence_budget": [
+    2,
+    10
+  ],
+  "whole_worker_seconds": 90,
+  "fresh_workspace": ".runtime/ci-budget-final",
+  "fresh_cases": 6,
+  "measured_samples": 90,
+  "python_tests_passed": 35,
+  "tests_scope": "New boundary and real-engine worker CLI propagation regressions; entire current suite passed.",
+  "source_inventory": "all current implementation hashes match regenerated report",
+  "report_sha256": "aedee94a946e3593cd9a9338ed9d90c74f14e7fd1518a2eb2ebc1fcae9ebd7aa",
+  "performance_claim": "No ranking or wall-time acceptance threshold. No silent retries."
+}
