@@ -29,8 +29,6 @@ The small FIX-* unit-test rows, legacy customers/orders and +1-cent write adjust
 
 The interface, CSS mark and operator diagrams are original code. Plan diagrams derive from executed SQLite EXPLAIN QUERY PLAN and DuckDB physical-plan JSON. Screenshots are actual local browser captures, not design mockups. The browser export was downloaded from the running app and compared exactly with its saved catalog object.
 
-The [Grafana job source](job-source.json) is a responsibility reference, not employment history, employer code or an affiliation.
-
 The older docs/workbench.png is retained historical imagery of the original synthetic SQLite interface; it is not evidence of the rebuilt application.
 
 ## Bundled typography

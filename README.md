@@ -51,10 +51,6 @@ The independent standard-library CSV oracle recomputes all 475,418 normalized ro
 
 The recovery drill kills an owned server during an actual query, observes its worker exit on parent-pipe closure, restarts the catalog, verifies the interrupted run has no partial result, then checks a successful query, 12 concurrent idempotent requests and running cancellation. This tests process failure, not power loss.
 
-[Validation](docs/VALIDATION.md) · [Architecture and limits](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Interview guide](docs/INTERVIEW.md) · [Data and dependencies](docs/PROVENANCE.md)
+[Validation](docs/VALIDATION.md) · [Architecture and limits](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Data and dependencies](docs/PROVENANCE.md)
 
 ## Job reference
-
-This rebuild is informed by Grafana Labs' [Senior Backend Engineer – Databases – Analytics, Canada remote](https://job-boards.greenhouse.io/grafanalabs/jobs/6209461004), first published 28 September 2026 and verified live with application fields on 29 November. The role's query execution, ingestion, storage and reliability responsibilities drive the project.
-
-It is a **senior stretch reference**. This project uses Python to exercise embedded database engines; it does not claim Grafana employment, distributed production database experience, or the posting's Go/C++/Rust implementation experience. [Exact posting verification and mapping](docs/job-source.json).
