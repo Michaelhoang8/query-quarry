@@ -52,5 +52,3 @@ The independent standard-library CSV oracle recomputes all 475,418 normalized ro
 The recovery drill kills an owned server during an actual query, observes its worker exit on parent-pipe closure, restarts the catalog, verifies the interrupted run has no partial result, then checks a successful query, 12 concurrent idempotent requests and running cancellation. This tests process failure, not power loss.
 
 [Validation](docs/VALIDATION.md) · [Architecture and limits](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Data and dependencies](docs/PROVENANCE.md)
-
-## Job reference
