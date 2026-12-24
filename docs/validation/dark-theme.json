@@ -26,7 +26,7 @@
     "utf8_diff_scope": "Server diff consists of two static font routes; HTML diff consists of one color-scheme meta tag."
   },
   "browser": {
-    "status": "Seven final dark-theme JPEGs captured and visually inspected by root via CUA",
+    "status": "Seven final dark-theme JPEGs captured in a local browser and inspected",
     "font": "Computed body Space Grotesk; local fonts loaded",
     "console": "No error or warning logs in reviewed flows",
     "mobile": {

@@ -11,7 +11,7 @@
       "height": 990,
       "saved_file_mtime_utc": "2026-11-29T20:29:52.509998+00:00",
       "workflow": "Changed right-hand engine to the actual DuckDB physical plan for the saved community experiment.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -25,7 +25,7 @@
       "height": 990,
       "saved_file_mtime_utc": "2026-11-29T20:29:52.360111+00:00",
       "workflow": "Loaded retained experiment #7 Community index review and restored inputs; compared primary-key SQLite and selected-index plans for 25 equal typed rows.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -39,7 +39,7 @@
       "height": 990,
       "saved_file_mtime_utc": "2026-11-29T20:29:52.937281+00:00",
       "workflow": "Inspected the actual five-sample local timing strip, setup cost and typed row preview.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -53,7 +53,7 @@
       "height": 812,
       "saved_file_mtime_utc": "2026-11-29T20:31:30.150895+00:00",
       "workflow": "Final dark top-of-page editor/header capture after collapsing measurement conditions; scrollY 0, requested 390x844, document 375 px, no page overflow.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 390,
         "height": 844
@@ -67,7 +67,7 @@
       "height": 990,
       "saved_file_mtime_utc": "2026-11-29T20:30:02.170275+00:00",
       "workflow": "Opened the source/schema drawer with pinned publisher provenance and retained source exceptions.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -81,7 +81,7 @@
       "height": 2565,
       "saved_file_mtime_utc": "2026-11-29T20:30:43.312355+00:00",
       "workflow": "Opened saved integer-division example #3 and inspected paired typed values with corrected Ordered rows wording.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -95,7 +95,7 @@
       "height": 1824,
       "saved_file_mtime_utc": "2026-11-29T20:30:40.977384+00:00",
       "workflow": "Opened saved write experiment #5 and restored 200-row inputs; inspected five verified copied rollback/commit trials.",
-      "capture_tool": "CUA browser screenshot",
+      "capture_tool": "Browser screenshot",
       "requested_viewport": {
         "width": 1440,
         "height": 1000
@@ -108,6 +108,6 @@
     "experiment_id": "37eab2f1-453a-418d-8904-cd5c27bea348",
     "matched_live_catalog_exactly": true
   },
-  "scope": "Actual local browser interactions by root reviewer using CUA. Desktop/mobile screenshots are not synthetic mockups. Core automated checks are recorded separately.",
+  "scope": "Actual local browser interactions. Desktop/mobile screenshots are not synthetic mockups. Core automated checks are recorded separately.",
   "capture_scope": "Dark-theme recapture of retained genuine demo experiments. No new browser timing run or download during this recapture; fresh source-bound benchmark report was executed separately."
 }

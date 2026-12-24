@@ -24,7 +24,7 @@ Observed child exit time is polling-based evidence from this machine, not a late
 
 ## Browser evidence
 
-The root reviewer used CUA to operate the live app. Seven [capture records](validation/screenshots.json) identify actual saved JPEG bytes, dimensions and filesystem save timestamps:
+The live app was operated in a browser. Seven [capture records](validation/screenshots.json) identify actual saved JPEG bytes, dimensions and filesystem save timestamps:
 
 - [Indexed query](screenshots/indexed-query.jpg): loaded retained Community index review experiment #7, restored its accepted inputs and inspected 25 equal typed rows across three variants.
 - [Column-store plan](screenshots/column-store.jpg): selected actual DuckDB physical operators.
