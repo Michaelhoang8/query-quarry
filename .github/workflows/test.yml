@@ -24,6 +24,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: node --check app.js
+      - run: node --test tests/pages.test.mjs
       - run: python scripts/seed_demo.py --workspace .runtime/ci --output .runtime/ci-experiments.json --query-seconds 10
       - run: python scripts/verify_reference.py --report .runtime/ci-experiments.json --output .runtime/ci-reference.json
       - run: python scripts/validate_recovery.py --dataset .runtime/ci/dataset --output .runtime/ci-recovery.json
@@ -38,3 +39,13 @@ jobs:
             .runtime/ci/failed-experiment.json
           include-hidden-files: true
           if-no-files-found: ignore
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install apsw==3.55.0.0
+      - run: python -m pages.record --check

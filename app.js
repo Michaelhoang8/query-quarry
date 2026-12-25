@@ -1,8 +1,8 @@
 const $ = (id) => document.getElementById(id);
 const labels = {
-  sqlite_scan: 'SQLite · primary keys',
-  sqlite_indexed: 'SQLite · selected indexes',
-  duckdb: 'DuckDB · column store',
+  sqlite_scan: 'SQLite, no indexes',
+  sqlite_indexed: 'SQLite, with your indexes',
+  duckdb: 'DuckDB',
 };
 let workspace,
   selected = null,
@@ -104,13 +104,13 @@ async function submit(body) {
   $('retry').disabled = true;
   try {
     pending(body);
-    status('Submitting a durable experiment…');
+    status('Starting…');
     const receipt = await api('/api/experiments', body);
     pending(null);
     status(
       receipt.replayed
-        ? 'Original request recovered. No duplicate experiment.'
-        : 'Queued. Engine work runs in an owned process.',
+        ? 'That one had already gone through, so it wasn’t run twice.'
+        : 'Waiting for its turn.',
     );
     await load(receipt.id);
     await refresh();
@@ -134,7 +134,7 @@ $('retry').onclick = () => {
   try {
     const s = JSON.parse(sessionStorage.getItem('quarry-pending'));
     if (s.workspace !== workspace.workspace_id)
-      throw Error('Pending request belongs to a different workspace.');
+      throw Error('That run belongs to a different folder.');
     submit(s.body);
   } catch (e) {
     status(e.message, true);
@@ -142,7 +142,7 @@ $('retry').onclick = () => {
 };
 $('discard').onclick = () => {
   pending(null);
-  status('Local retry cleared. Check history before starting a replacement.');
+  status('Forgotten. Check past runs before starting it again.');
 };
 async function refresh() {
   history = (await api('/api/experiments')).experiments;
@@ -166,21 +166,21 @@ function render() {
   const busy = ['queued', 'running'].includes(selected.status);
   status(
     selected.status === 'completed'
-      ? 'Experiment #' + selected.sequence + ' completed. Plans, samples and comparisons are saved.'
+      ? 'Run ' + selected.sequence + ' is done and saved.'
       : selected.status === 'running'
-        ? 'Experiment #' + selected.sequence + ' is running in its owned worker.'
+        ? 'Run ' + selected.sequence + ' is going now.'
         : selected.status === 'queued'
-          ? 'Experiment #' + selected.sequence + ' is queued.'
-          : 'Experiment #' +
+          ? 'Run ' + selected.sequence + ' is waiting for its turn.'
+          : 'Run ' +
             selected.sequence +
             ' is ' +
             selected.status +
-            '. No complete result was published.',
+            '. There’s no result.',
     ['failed', 'interrupted'].includes(selected.status),
   );
   document.body.classList.toggle('run-pulse', busy);
-  $('connection').textContent = busy ? 'Experiment active' : 'Local workspace';
-  $('active-status').textContent = selected.status.toUpperCase();
+  $('connection').textContent = busy ? 'Running' : 'Ready';
+  $('active-status').textContent = selected.status;
   $('active-status').className = 'state ' + selected.status;
   $('active-name').textContent = selected.request.name;
   $('cancel').hidden = !busy;
@@ -188,16 +188,12 @@ function render() {
   $('restore').disabled = false;
   $('result-binding').textContent =
     '#' +
-    String(selected.sequence).padStart(3, '0') +
-    ' · ' +
-    selected.request.kind.toUpperCase() +
-    ' · source ' +
-    selected.source_hash.slice(0, 12) +
-    ' · ' +
+    selected.sequence +
+    ', run ' +
     selected.request.runs +
-    ' repetitions · ' +
+    ' times, ' +
     selected.created.slice(0, 19).replace('T', ' ') +
-    ' UTC. Editor changes do not alter this saved result.';
+    ' UTC. Changing the question doesn’t change this result.';
   plans();
   timings();
   rows();
@@ -237,7 +233,7 @@ function tree(nodes, format) {
       if (Object.keys(info).length) {
         const more = node('details');
         more.append(
-          node('summary', 'Operator details'),
+          node('summary', 'More'),
           node('pre', JSON.stringify(info, null, 2)),
         );
         card.append(more);
@@ -270,7 +266,7 @@ function plans() {
         node(
           'p',
           selected?.error ||
-            'Awaiting a complete worker artifact. Partial timing is not published.',
+            'Not finished yet.',
           'empty',
         ),
       );
@@ -317,11 +313,11 @@ function plans() {
       {
         equal:
           selected?.request.kind === 'write'
-            ? 'All copied writes verified'
-            : 'All three variants return equal typed rows',
-        different: 'Engine results differ',
-        inconclusive: 'Comparison is inconclusive',
-        pending: 'No completed comparison',
+            ? 'Every change was checked'
+            : 'All three give the same answer',
+        different: 'They give different answers',
+        inconclusive: 'Can’t tell yet',
+        pending: 'Not compared yet',
       }[verdict],
     ),
   );
@@ -329,12 +325,12 @@ function plans() {
     node(
       'span',
       verdict === 'different'
-        ? 'Inspect typed differences below. Matching timing does not imply matching semantics.'
+        ? 'See the differences below.'
         : verdict === 'equal'
           ? selected?.request.kind === 'write'
-            ? 'Rollback, exact updated values, row count and aggregate delta verified.'
-            : 'Values, multiplicity and column labels checked; ordering is reported separately.'
-          : 'Errors, bounded results and interrupted runs cannot establish full equality.',
+            ? 'Undoing worked, and every new value is right.'
+            : 'Every value was compared. The order of the rows is checked separately.'
+          : 'A run that stopped early can’t be compared.',
     ),
   );
   box.append(text);
@@ -342,13 +338,13 @@ function plans() {
 function timings() {
   $('timing-region').textContent =
     selected?.request.kind === 'write'
-      ? 'BEGIN + UPDATE BATCH + COMMIT / MILLISECONDS'
-      : 'EXECUTE + FETCH + ENCODE / MILLISECONDS';
+      ? 'Milliseconds'
+      : 'Milliseconds';
   const box = $('timings'),
     result = selected?.result;
   box.replaceChildren();
   if (!result) {
-    box.append(node('p', 'No complete measured artifact.', 'empty'));
+    box.append(node('p', 'No times yet.', 'empty'));
     return;
   }
   const max = Math.max(
@@ -359,7 +355,7 @@ function timings() {
     const r = result.variants[key],
       row = node('div', undefined, 'timing-row'),
       label = node('div', labels[key], 'timing-label');
-    label.append(node('small', r.error ? 'engine error' : r.samples.length + ' measured samples'));
+    label.append(node('small', r.error ? 'error' : r.samples.length + ' runs'));
     row.append(label);
     const track = node('div', undefined, 'timing-track');
     if (!r.error) {
@@ -381,10 +377,10 @@ function timings() {
       description = node('div', undefined, 'timing-setup');
     if (setup)
       description.append(
-        node('div', 'index build ' + fmt(setup.index_build_ms, 1) + ' ms'),
+        node('div', 'Making the indexes took ' + fmt(setup.index_build_ms, 1) + ' ms'),
         node(
           'div',
-          fmt(setup.allocated_index_bytes / 1024, 0) + ' KiB allocated · ' + setup.version,
+          fmt(setup.allocated_index_bytes / 1024, 0) + ' KB for them, ' + setup.version,
         ),
       );
     row.append(description);
@@ -424,7 +420,7 @@ function rows() {
     const content = node('div', undefined, 'difference');
     content.append(node('pre', JSON.stringify(selected.request, null, 2)));
     box.append(content);
-    $('row-caption').textContent = 'IMMUTABLE ACCEPTED REQUEST';
+    $('row-caption').textContent = 'Exactly what was asked';
     return;
   }
   if (view === 'events') {
@@ -439,12 +435,12 @@ function rows() {
       list.append(li);
     }
     box.append(list);
-    $('row-caption').textContent = 'DURABLE CATALOG EVENTS';
+    $('row-caption').textContent = '';
     return;
   }
   if (!selected.result) {
-    box.append(node('p', selected.error || 'This run has no complete artifact.', 'empty'));
-    $('row-caption').textContent = 'NO RESULT';
+    box.append(node('p', selected.error || 'This run has no result.', 'empty'));
+    $('row-caption').textContent = 'Nothing';
     return;
   }
   if (view === 'difference') {
@@ -455,20 +451,20 @@ function rows() {
       heading.append(
         node(
           'h3',
-          key === 'all_variants' ? 'All write variants' : 'SQLite primary keys ↔ ' + labels[key],
+          key === 'all_variants' ? 'All three' : 'SQLite, no indexes vs ' + labels[key],
         ),
-        node('strong', comparison.verdict.toUpperCase(), 'diff-verdict ' + comparison.verdict),
+        node('strong', comparison.verdict, 'diff-verdict ' + comparison.verdict),
       );
       section.append(heading);
       section.append(
         node(
           'p',
           comparison.reason ||
-            'Typed rows: ' +
+            'Rows: ' +
               (comparison.typed_multiset_equal ? 'equal' : 'different') +
-              ' · Ordered rows: ' +
+              '. In the same order: ' +
               (comparison.ordered_equal ? 'equal' : 'different') +
-              ' · Column labels: ' +
+              '. Column names: ' +
               (comparison.columns_equal ? 'equal' : 'different'),
           'diff-summary',
         ),
@@ -482,7 +478,7 @@ function rows() {
             node('h4', labels[engine]),
             node(
               'p',
-              comparison[side + '_only_count'] + ' unmatched rows · first 5 examples',
+              comparison[side + '_only_count'] + ' rows don’t match. Here are the first few.',
               'diff-count',
             ),
           );
@@ -518,14 +514,14 @@ function rows() {
       }
       const raw = node('details', undefined, 'raw-comparison');
       raw.append(
-        node('summary', 'Raw comparison JSON'),
+        node('summary', 'Raw comparison'),
         node('pre', JSON.stringify(comparison, null, 2)),
       );
       section.append(raw);
       d.append(section);
     }
     box.append(d);
-    $('row-caption').textContent = 'EXACT TYPED COMPARISON';
+    $('row-caption').textContent = 'Row by row';
     return;
   }
   const variant = $('right-variant').value,
@@ -534,11 +530,11 @@ function rows() {
     box.append(
       node(
         'p',
-        r.error || 'Write trials are verified on disposable copies; source rows are unchanged.',
+        r.error || 'Changes are only made to spare copies.',
         'empty',
       ),
     );
-    $('row-caption').textContent = selected.request.kind.toUpperCase();
+    $('row-caption').textContent = '';
     return;
   }
   const result = r.result,
@@ -570,11 +566,11 @@ function rows() {
   box.append(table);
   $('row-caption').textContent =
     labels[variant] +
-    ' / ' +
+    ', ' +
     result.preview.length +
-    ' SHOWN OF ' +
+    ' of ' +
     result.row_count.toLocaleString() +
-    (result.complete ? '' : '+ · BOUNDED');
+    (result.complete ? '' : ' or more');
 }
 function drawer(title) {
   $('drawer-title').textContent = title;
@@ -586,12 +582,12 @@ $('drawer-close').onclick = () => $('drawer').close();
 $('history-open').onclick = async () => {
   try {
     await refresh();
-    const box = drawer('Experiments');
-    if (!history.length) box.append(node('p', 'No experiments submitted.'));
+    const box = drawer('Past runs');
+    if (!history.length) box.append(node('p', 'Nothing’s been run yet.'));
     for (const e of history) {
       const b = node('button', undefined, 'history-item');
       b.append(
-        node('span', e.status.toUpperCase(), 'state ' + e.status),
+        node('span', e.status, 'state ' + e.status),
         node('strong', e.request.name),
         node(
           'span',
@@ -615,37 +611,37 @@ $('history-open').onclick = async () => {
   }
 };
 $('source-open').onclick = () => {
-  const box = drawer('Source & schema'),
+  const box = drawer('About the data'),
     d = workspace.dataset;
   box.append(
     node(
       'p',
       d.rows.toLocaleString() +
-        ' real City of Calgary building-permit records, applied in 2000–2025. A pinned projection excludes names, addresses and coordinates. Current status is as retrieved, not historical status at application time.',
+        ' real City of Calgary building permits from 2000 to 2025. Names and addresses were left out. The status is what it was on the day this was downloaded.',
     ),
   );
-  const link = node('a', 'Open the publisher dataset');
+  const link = node('a', 'See the original');
   link.href = 'https://data.calgary.ca/Business-and-Economic-Activity/Building-Permits/c2es-76ed';
   link.target = '_blank';
   link.rel = 'noreferrer';
   box.append(
     link,
-    node('h3', 'Source bytes'),
+    node('h3', 'Fingerprints'),
     node(
       'pre',
-      'Raw CSV SHA-256\n' + d.source_sha256 + '\n\nCanonical rows SHA-256\n' + d.canonical_sha256,
+      'File\n' + d.source_sha256 + '\n\nRows\n' + d.canonical_sha256,
     ),
   );
   box.append(
-    node('h3', 'Preserved source exceptions'),
+    node('h3', 'Odd things left as they are'),
     node(
       'p',
       d.diagnostics.null_cost.toLocaleString() +
-        ' missing costs · ' +
+        ' permits with no cost, ' +
         d.diagnostics.negative_cost +
-        ' negative costs · ' +
+        ' with a cost below zero, ' +
         d.diagnostics.negative_units +
-        ' negative housing-unit values. No silent filling or clipping.',
+        ' with fewer than zero homes.',
     ),
   );
   box.append(
@@ -653,7 +649,7 @@ $('source-open').onclick = () => {
     node('pre', workspace.columns.join('\n')),
     node(
       'p',
-      'Dates are ISO civil-date text. cost_cents and area_hundredths_sqft are exact scaled integers. row_id is an importer ordinal; permit_id is the publisher identifier. No currency or inflation conversion.',
+      'Costs are in cents and sizes are in hundredths of a square foot, so they stay exact.',
     ),
   );
   box.append(
@@ -661,15 +657,15 @@ $('source-open').onclick = () => {
     node('pre', 'code · display_name · observed_name_variants\nsource_permit_count'),
     node(
       'p',
-      '315 derived reference rows. Display names use the most frequent observed label with lexical tie-break, not an authoritative current geography register.',
+      '315 neighbourhoods, taken from the permits themselves.',
     ),
   );
   box.append(
-    node('h3', 'Execution limits'),
+    node('h3', 'Limits'),
     node('pre', JSON.stringify(workspace.limits, null, 2)),
     node(
       'p',
-      'Local trusted-user SQL profile: read-only statements, named parameters and listed relational functions. No files, extensions, arbitrary writes or external tables. This is not an operating-system sandbox.',
+      'Your questions can only read. They can’t open files or change anything.',
     ),
   );
 };
@@ -690,20 +686,20 @@ $('restore').onclick = () => {
   $('runs').value = selected.request.runs;
   let custom = $('example').querySelector('option[value="saved"]');
   if (!custom) {
-    custom = node('option', 'Saved experiment inputs');
+    custom = node('option', 'The one you picked');
     custom.value = 'saved';
     custom.disabled = true;
     $('example').append(custom);
   }
   $('example').value = 'saved';
-  status('Saved inputs loaded into the editor. Run creates a new experiment and new measurements.');
+  status('Loaded. Running it makes a new result.');
 };
 async function start() {
   try {
     workspace = await api('/api/workspace');
     $('dataset-caption').textContent =
-      workspace.dataset.rows.toLocaleString() + ' records · 2000–2025 · pinned CSV';
-    $('connection').textContent = 'Local workspace';
+      workspace.dataset.rows.toLocaleString() + ' building permits, 2000 to 2025';
+    $('connection').textContent = 'Ready';
     $('connection-dot').className = 'ready';
     for (const e of workspace.examples) {
       const o = node('option', e.name);
@@ -738,7 +734,7 @@ async function start() {
           history[0].id,
       );
   } catch (e) {
-    $('connection').textContent = 'Connection failed';
+    $('connection').textContent = 'Can’t connect';
     $('connection-dot').className = 'error';
     $('run').disabled = true;
     status(e.message, true);

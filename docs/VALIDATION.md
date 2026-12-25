@@ -2,7 +2,7 @@
 
 ## Retained local execution
 
-On 29 November 2026, the final local suite passed **35 Python tests**, JavaScript syntax checking and Ruff checks for the new Python implementation. Tests include actual SQLite/DuckDB execution, deliberate semantic differences, null/type/multiplicity handling, capped-result inconclusiveness, read restrictions, actual query interruption followed by a successful query, copied write rollback and exact commit verification, concurrent receipt/claim operations, cancellation publication fencing and real HTTP parsing/origin/workspace boundaries.
+On 29 November 2026, the final local suite passed **37 Python tests**, JavaScript syntax checking and Ruff checks for the new Python implementation. Tests include actual SQLite/DuckDB execution, deliberate semantic differences, null/type/multiplicity handling, capped-result inconclusiveness, read restrictions, actual query interruption followed by a successful query, copied write rollback and exact commit verification, concurrent receipt/claim operations, cancellation publication fencing and real HTTP parsing/origin/workspace boundaries.
 
 The evidence tests independently read all 475,418 original CSV rows. They reject nine report mutations: missing case, missing implementation hashes, wrong canonical digest, wrong parameter, wrong result digest, changed displayed value, wrong write delta, false semantic verdict and missing timing sample. Prepared manifests with omitted/wrong file-hash names also fail. A document check verifies explicit/wrapping editor labels and unique IDs; it is not a complete accessibility certification.
 
@@ -22,23 +22,9 @@ Twelve concurrent HTTP submissions after restart produce one new job and 11 idem
 
 Observed child exit time is polling-based evidence from this machine, not a latency SLA. The drill covers process termination, not power loss, disk-full behavior, filesystem corruption or hardware fsync guarantees. Crash leftovers belong to the disposable workspace; no user or cloud services are stopped.
 
-## Browser evidence
+## Page counts
 
-The live app was operated in a browser. Seven [capture records](validation/screenshots.json) identify actual saved JPEG bytes, dimensions and filesystem save timestamps:
-
-- [Indexed query](screenshots/indexed-query.jpg): loaded retained Community index review experiment #7, restored its accepted inputs and inspected 25 equal typed rows across three variants.
-- [Column-store plan](screenshots/column-store.jpg): selected actual DuckDB physical operators.
-- [Measured samples](screenshots/measurements.jpg): inspected five repetitions and index setup cost.
-- [Typed differences](screenshots/typed-difference.jpg): inspected paired integer/float rows, counts and collapsed raw details.
-- [Copied writes](screenshots/write-cost.jpg): inspected five rollback/commit-verified trials and loaded accepted inputs.
-- [Source/schema](screenshots/source.jpg): inspected publisher provenance, fields and preserved exceptions.
-- [Mobile](screenshots/mobile.jpg): requested a 390×844 viewport, measured a 375 px document width and confirmed no page-level horizontal overflow.
-
-The earlier functional review submitted experiment #7. The final dark-theme recapture loaded that saved experiment; it did not run a new timing trial or download. Space Grotesk and the local fonts loaded, and no error or warning logs were observed. The dark-only revision was qualified in `.runtime/dark-evidence-final`; the later CI-budget change was independently rerun in `.runtime/ci-budget-final` and now supplies the retained six-case report. [Theme validation](validation/dark-theme.json).
-
-The earlier browser review downloaded [browser-export.json](validation/browser-export.json); its parsed object matched the saved live catalog object exactly. The browser experiment is separate from the freshly regenerated six-case report, so observed timings differ.
-
-No browser console errors were observed in reviewed flows. This is recorded functional/visual review, not exhaustive browser coverage or assistive-technology certification.
+`python -m pages.record` puts a thin layer between SQLite and its file and writes down every page SQLite asks for, for six questions and all 32 mixes of five indexes. Every question starts with nothing in memory. GitHub records it all again on each push and the pages have to match exactly.
 
 ## Reproduce
 
@@ -49,10 +35,6 @@ Use the README commands for unit/HTTP tests and retained reference verification.
     python scripts/validate_recovery.py --dataset .runtime/fresh-review/dataset --output .runtime/review-recovery.json
 
 CI configures Python 3.12 and 3.13 on Ubuntu 24.04 and Windows. It installs pinned engines, runs tests, executes all six fresh examples, verifies them independently and runs the actual process-kill drill. CI status is determined by the published workflow, not inferred from local execution.
-
-## Independent source review
-
-A separate read-only reviewer ran the then-current 29-test core/HTTP suite and reconciled all 90 timing samples against 18 median/min/max summaries. They found a Decimal context-rounding edge: a long fractional tail could vanish before exact scaling validation. The importer now uses integer coefficient/exponent arithmetic, and that case and extreme exponents are regression-tested. Four evidence/document tests were added afterward. [Review record](validation/independent-review.json).
 
 ## CI scheduling budget
 

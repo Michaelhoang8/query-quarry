@@ -11,7 +11,7 @@
     "quarry/sql_profile.py": "a37a000582fc89648bb5cd6d7fc7892ec437cf4bd54dbffe6470913500262530",
     "quarry/store.py": "40084fcb7e812a2995011342e406787b104193fffe3b567476f670c091d8023d",
     "quarry/worker.py": "19cf04a3ec22a13dcb6947fade9b9dcccb2436d5b2026be1a1933664b5d01b3e",
-    "run.py": "310156ad6f7fb5ca3dd353bbed4e5b25fa9a799b00f58d60a6e4d00d7241605b",
+    "run.py": "ed0c9d8ccc4a83d0d60d19fa34c9d3396d05dfc12930e08702cb40106ff7c0ef",
     "scripts/seed_demo.py": "898063ff71cc4e25409128766f6c800c5d306c18c2742372c15d4bc825b8d86c"
   },
   "dataset": {
@@ -29,19 +29,19 @@
       "cost_cents_sum": 11889039883620,
       "housing_units_sum": 344514
     },
-    "created_at_utc": "2026-11-29T20:48:28.122572+00:00",
-    "sqlite_version": "3.50.4",
+    "created_at_utc": "2026-12-25T07:13:21.327167+00:00",
+    "sqlite_version": "3.53.1",
     "duckdb_version": "2.0.1",
     "files_sha256": {
-      "rowstore.sqlite": "9e37115d0bfeca6b184687c10d764a362da75cb9024f90b5dbe527bd35aa91fb",
-      "columnstore.duckdb": "311f99a9c6f869c74ec58d574b32cad3181ab027a75129d009de6c5df81c538b"
+      "rowstore.sqlite": "5e636a9c90d8260905e026bd5e8ebaa27bc8cd6e7f5646e6cb1927498044ffec",
+      "columnstore.duckdb": "e76f11bda9ddc05ca7da8ed34da403ea506ac878509bfaf3302b3218a86b222b"
     }
   },
   "experiments": [
     {
       "example": "annual",
       "sequence": 1,
-      "id": "59d694db-1cf6-45ae-a853-f9ae802a62f2",
+      "id": "a74aa101-f1c9-47d9-aede-98c141c2077e",
       "request_key": "demo-annual",
       "fingerprint": "fedc766291766f5b2204df00ce82463c2e87f3818f6ff74aa8f97ef4a59fdde8",
       "request": {
@@ -55,9 +55,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:28.221352+00:00",
-      "started": "2026-11-29T20:48:28.405364+00:00",
-      "finished": "2026-11-29T20:48:31.268170+00:00",
+      "created": "2026-12-25T07:13:21.424037+00:00",
+      "started": "2026-12-25T07:13:21.604488+00:00",
+      "finished": "2026-12-25T07:13:23.928407+00:00",
       "result": {
         "comparisons": {
           "duckdb": {
@@ -82,12 +82,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "read",
         "measurement": {
@@ -99,7 +99,7 @@
             "sqlite_indexed",
             "duckdb"
           ],
-          "per_query_seconds": 10.0,
+          "per_query_seconds": 2.0,
           "preview_rows": 100,
           "result_byte_cap": 4194304,
           "result_row_cap": 20000,
@@ -114,9 +114,9 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 5.552500020712614,
-            "median_ms": 5.250899994280189,
-            "min_ms": 5.153600010089576,
+            "max_ms": 5.840325000008306,
+            "median_ms": 5.634568000004947,
+            "min_ms": 5.520094000075915,
             "plan": {
               "format": "duckdb_physical_json",
               "nodes": [
@@ -229,7 +229,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2700,
-              "milliseconds": 5.552500020712614,
+              "milliseconds": 5.527200999949855,
               "multiset_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "ordered_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "preview": [
@@ -810,23 +810,23 @@
             },
             "samples": [
               {
-                "milliseconds": 5.2121999906376,
+                "milliseconds": 5.634568000004947,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 5.250899994280189,
+                "milliseconds": 5.840325000008306,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 5.153600010089576,
+                "milliseconds": 5.735168000228441,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 5.342899996321648,
+                "milliseconds": 5.520094000075915,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 5.552500020712614,
+                "milliseconds": 5.527200999949855,
                 "sqlite_vm_steps_estimate": null
               }
             ],
@@ -843,7 +843,7 @@
                 "memory_limit": "128MB",
                 "threads": "1"
               },
-              "copy_ms": 5.310300039127469,
+              "copy_ms": 5.803863999972236,
               "index_build_ms": 0,
               "version": "2.0.1"
             },
@@ -852,9 +852,9 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 194.9756999965757,
-            "median_ms": 181.86830001650378,
-            "min_ms": 171.10109998611733,
+            "max_ms": 145.28082800006814,
+            "median_ms": 145.11146800032293,
+            "min_ms": 144.33720000033645,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -880,7 +880,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2700,
-              "milliseconds": 194.9756999965757,
+              "milliseconds": 145.2129210001658,
               "multiset_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "ordered_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "preview": [
@@ -1461,23 +1461,23 @@
             },
             "samples": [
               {
-                "milliseconds": 184.20839996542782,
+                "milliseconds": 144.80839800035028,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 181.29039998166263,
+                "milliseconds": 145.11146800032293,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 171.10109998611733,
+                "milliseconds": 144.33720000033645,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 181.86830001650378,
+                "milliseconds": 145.28082800006814,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 194.9756999965757,
+                "milliseconds": 145.2129210001658,
                 "sqlite_vm_steps_estimate": 10459000
               }
             ],
@@ -1490,18 +1490,18 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 23.863399983383715,
-              "index_build_ms": 0.0016999547369778156,
-              "version": "3.50.4"
+              "copy_ms": 24.012047999804054,
+              "index_build_ms": 0.0013419999049801845,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_indexed"
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 189.1242999699898,
-            "median_ms": 169.93950004689395,
-            "min_ms": 168.5056000133045,
+            "max_ms": 145.0246539998261,
+            "median_ms": 144.70670300033817,
+            "min_ms": 143.44955800015669,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -1527,7 +1527,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2700,
-              "milliseconds": 168.5056000133045,
+              "milliseconds": 144.96162000023105,
               "multiset_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "ordered_sha256": "bc240ebc64f5ff69bfbef2fb8508d386fb1355c9c6e40532d004bc253d0070bb",
               "preview": [
@@ -2108,23 +2108,23 @@
             },
             "samples": [
               {
-                "milliseconds": 189.1242999699898,
+                "milliseconds": 145.0246539998261,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 169.93950004689395,
+                "milliseconds": 144.70670300033817,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 177.81369999283925,
+                "milliseconds": 143.44955800015669,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 169.29790005087852,
+                "milliseconds": 144.63944799990713,
                 "sqlite_vm_steps_estimate": 10459000
               },
               {
-                "milliseconds": 168.5056000133045,
+                "milliseconds": 144.96162000023105,
                 "sqlite_vm_steps_estimate": 10459000
               }
             ],
@@ -2137,9 +2137,9 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.968400015495718,
-              "index_build_ms": 0.0035999692045152187,
-              "version": "3.50.4"
+              "copy_ms": 23.114933000215387,
+              "index_build_ms": 0.0017669999579084106,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_scan"
@@ -2149,17 +2149,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:28.221432+00:00",
+          "at": "2026-12-25T07:13:21.424124+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:28.405410+00:00",
+          "at": "2026-12-25T07:13:21.604618+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:31.268480+00:00",
+          "at": "2026-12-25T07:13:23.928759+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }
@@ -2168,7 +2168,7 @@
     {
       "example": "join",
       "sequence": 2,
-      "id": "4bbcdcfc-8fe8-42ba-9349-5a671c109ba3",
+      "id": "02b9438d-6259-4234-9772-8996ba75e901",
       "request_key": "demo-join",
       "fingerprint": "5d0ef670357031bafa357a314edfbd4ab4c44dbdec52b50fcacf0c32523f150e",
       "request": {
@@ -2186,9 +2186,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:31.309154+00:00",
-      "started": "2026-11-29T20:48:31.496012+00:00",
-      "finished": "2026-11-29T20:48:33.270657+00:00",
+      "created": "2026-12-25T07:13:23.952598+00:00",
+      "started": "2026-12-25T07:13:23.964976+00:00",
+      "finished": "2026-12-25T07:13:25.583374+00:00",
       "result": {
         "comparisons": {
           "duckdb": {
@@ -2213,12 +2213,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "read",
         "measurement": {
@@ -2230,7 +2230,7 @@
             "duckdb",
             "sqlite_scan"
           ],
-          "per_query_seconds": 10.0,
+          "per_query_seconds": 2.0,
           "preview_rows": 100,
           "result_byte_cap": 4194304,
           "result_row_cap": 20000,
@@ -2245,9 +2245,9 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 3.9072000072337687,
-            "median_ms": 3.8127999869175255,
-            "min_ms": 3.721599990967661,
+            "max_ms": 3.772718000163877,
+            "median_ms": 3.4616590000950964,
+            "min_ms": 3.300942999885592,
             "plan": {
               "format": "duckdb_physical_json",
               "nodes": [
@@ -2434,7 +2434,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2467,
-              "milliseconds": 3.721599990967661,
+              "milliseconds": 3.4616590000950964,
               "multiset_sha256": "339dec16096d4f4b45c7dda69e0fad5d0a2ab4d0fb2d2173f90821413d0039da",
               "ordered_sha256": "594ce0bbee2176afd274cffcfaa7083d6a22f2ef237a4d3791b3fad65ab7ed02",
               "preview": [
@@ -2983,23 +2983,23 @@
             },
             "samples": [
               {
-                "milliseconds": 3.8127999869175255,
+                "milliseconds": 3.772718000163877,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.8848000112921,
+                "milliseconds": 3.5868730001311633,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.7385000032372773,
+                "milliseconds": 3.3345850001751387,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.9072000072337687,
+                "milliseconds": 3.300942999885592,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.721599990967661,
+                "milliseconds": 3.4616590000950964,
                 "sqlite_vm_steps_estimate": null
               }
             ],
@@ -3016,7 +3016,7 @@
                 "memory_limit": "128MB",
                 "threads": "1"
               },
-              "copy_ms": 5.6588000152260065,
+              "copy_ms": 5.1498799998626055,
               "index_build_ms": 0,
               "version": "2.0.1"
             },
@@ -3025,9 +3025,9 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 19.445499987341464,
-            "median_ms": 18.231699999887496,
-            "min_ms": 17.37170002888888,
+            "max_ms": 15.919539999686094,
+            "median_ms": 15.816165999694931,
+            "min_ms": 15.65756899981352,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -3062,7 +3062,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2467,
-              "milliseconds": 17.48879998922348,
+              "milliseconds": 15.855711000313022,
               "multiset_sha256": "339dec16096d4f4b45c7dda69e0fad5d0a2ab4d0fb2d2173f90821413d0039da",
               "ordered_sha256": "594ce0bbee2176afd274cffcfaa7083d6a22f2ef237a4d3791b3fad65ab7ed02",
               "preview": [
@@ -3611,23 +3611,23 @@
             },
             "samples": [
               {
-                "milliseconds": 18.231699999887496,
+                "milliseconds": 15.787367000029917,
                 "sqlite_vm_steps_estimate": 1320000
               },
               {
-                "milliseconds": 19.445499987341464,
+                "milliseconds": 15.816165999694931,
                 "sqlite_vm_steps_estimate": 1320000
               },
               {
-                "milliseconds": 17.37170002888888,
+                "milliseconds": 15.65756899981352,
                 "sqlite_vm_steps_estimate": 1320000
               },
               {
-                "milliseconds": 18.812299997080117,
+                "milliseconds": 15.919539999686094,
                 "sqlite_vm_steps_estimate": 1320000
               },
               {
-                "milliseconds": 17.48879998922348,
+                "milliseconds": 15.855711000313022,
                 "sqlite_vm_steps_estimate": 1320000
               }
             ],
@@ -3640,18 +3640,18 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 23.31439999397844,
-              "index_build_ms": 344.44040001835674,
-              "version": "3.50.4"
+              "copy_ms": 21.79403599984653,
+              "index_build_ms": 434.4382439999208,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_indexed"
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 103.10210002353415,
-            "median_ms": 97.54679998150095,
-            "min_ms": 93.19350001169369,
+            "max_ms": 92.80388899969694,
+            "median_ms": 83.97762300000977,
+            "min_ms": 76.21551900001577,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -3686,7 +3686,7 @@
               ],
               "complete": true,
               "encoded_bytes": 2467,
-              "milliseconds": 93.19350001169369,
+              "milliseconds": 76.21551900001577,
               "multiset_sha256": "339dec16096d4f4b45c7dda69e0fad5d0a2ab4d0fb2d2173f90821413d0039da",
               "ordered_sha256": "594ce0bbee2176afd274cffcfaa7083d6a22f2ef237a4d3791b3fad65ab7ed02",
               "preview": [
@@ -4235,23 +4235,23 @@
             },
             "samples": [
               {
-                "milliseconds": 95.4617999959737,
+                "milliseconds": 83.97762300000977,
                 "sqlite_vm_steps_estimate": 2889000
               },
               {
-                "milliseconds": 97.54679998150095,
+                "milliseconds": 87.05758699989019,
                 "sqlite_vm_steps_estimate": 2889000
               },
               {
-                "milliseconds": 103.10210002353415,
+                "milliseconds": 81.60650699983307,
                 "sqlite_vm_steps_estimate": 2889000
               },
               {
-                "milliseconds": 100.62300000572577,
+                "milliseconds": 92.80388899969694,
                 "sqlite_vm_steps_estimate": 2889000
               },
               {
-                "milliseconds": 93.19350001169369,
+                "milliseconds": 76.21551900001577,
                 "sqlite_vm_steps_estimate": 2889000
               }
             ],
@@ -4264,9 +4264,9 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.502000014763325,
-              "index_build_ms": 0.0014999532140791416,
-              "version": "3.50.4"
+              "copy_ms": 19.288867999875947,
+              "index_build_ms": 0.0012750001587846782,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_scan"
@@ -4276,17 +4276,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:31.309232+00:00",
+          "at": "2026-12-25T07:13:23.952666+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:31.496071+00:00",
+          "at": "2026-12-25T07:13:23.965052+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:33.271137+00:00",
+          "at": "2026-12-25T07:13:25.583883+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }
@@ -4295,7 +4295,7 @@
     {
       "example": "division",
       "sequence": 3,
-      "id": "68457e7b-194d-451b-adfb-c9d5ad37f46e",
+      "id": "cca37980-bf6b-4cdb-9aff-196eafe88982",
       "request_key": "demo-division",
       "fingerprint": "4fd3528a6b06c1a433454f20a04adf888cc6181d5da4acbfff71369b1a395554",
       "request": {
@@ -4309,9 +4309,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:33.355994+00:00",
-      "started": "2026-11-29T20:48:33.497741+00:00",
-      "finished": "2026-11-29T20:48:34.172090+00:00",
+      "created": "2026-12-25T07:13:25.685326+00:00",
+      "started": "2026-12-25T07:13:25.823154+00:00",
+      "finished": "2026-12-25T07:13:26.430817+00:00",
       "result": {
         "comparisons": {
           "duckdb": {
@@ -4468,12 +4468,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "read",
         "measurement": {
@@ -4485,7 +4485,7 @@
             "sqlite_scan",
             "sqlite_indexed"
           ],
-          "per_query_seconds": 10.0,
+          "per_query_seconds": 2.0,
           "preview_rows": 100,
           "result_byte_cap": 4194304,
           "result_row_cap": 20000,
@@ -4500,9 +4500,9 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 2.1641000057570636,
-            "median_ms": 2.0311999833211303,
-            "min_ms": 1.8165000365115702,
+            "max_ms": 2.8111109995734296,
+            "median_ms": 2.4401720002060756,
+            "min_ms": 2.3518799998782924,
             "plan": {
               "format": "duckdb_physical_json",
               "nodes": [
@@ -4624,7 +4624,7 @@
               ],
               "complete": true,
               "encoded_bytes": 230,
-              "milliseconds": 1.881800009869039,
+              "milliseconds": 2.434365000226535,
               "multiset_sha256": "f50275000affb0c09c60ca34ddd5b0a933998acde97198d576e76338a806cda4",
               "ordered_sha256": "f50275000affb0c09c60ca34ddd5b0a933998acde97198d576e76338a806cda4",
               "preview": [
@@ -4683,23 +4683,23 @@
             },
             "samples": [
               {
-                "milliseconds": 2.0311999833211303,
+                "milliseconds": 2.8111109995734296,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.1641000057570636,
+                "milliseconds": 2.5943590003407735,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 1.8165000365115702,
+                "milliseconds": 2.4401720002060756,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.121100027579814,
+                "milliseconds": 2.3518799998782924,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 1.881800009869039,
+                "milliseconds": 2.434365000226535,
                 "sqlite_vm_steps_estimate": null
               }
             ],
@@ -4716,7 +4716,7 @@
                 "memory_limit": "128MB",
                 "threads": "1"
               },
-              "copy_ms": 6.054700003005564,
+              "copy_ms": 5.365760999666236,
               "index_build_ms": 0,
               "version": "2.0.1"
             },
@@ -4725,9 +4725,9 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 0.11080002877861261,
-            "median_ms": 0.09579997276887298,
-            "min_ms": 0.09119999594986439,
+            "max_ms": 0.07616799985044054,
+            "median_ms": 0.06135100011306349,
+            "min_ms": 0.056802000017341925,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -4745,7 +4745,7 @@
               ],
               "complete": true,
               "encoded_bytes": 228,
-              "milliseconds": 0.09579997276887298,
+              "milliseconds": 0.06135100011306349,
               "multiset_sha256": "e5790961acf8719733e49b6e7ecc46dd11a0ea079dc6d3783d220d4f8f195dd6",
               "ordered_sha256": "e5790961acf8719733e49b6e7ecc46dd11a0ea079dc6d3783d220d4f8f195dd6",
               "preview": [
@@ -4804,23 +4804,23 @@
             },
             "samples": [
               {
-                "milliseconds": 0.09119999594986439,
+                "milliseconds": 0.07616799985044054,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.09409995982423425,
+                "milliseconds": 0.0666789997012529,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.11080002877861261,
+                "milliseconds": 0.05905699981667567,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.09960000170394778,
+                "milliseconds": 0.056802000017341925,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.09579997276887298,
+                "milliseconds": 0.06135100011306349,
                 "sqlite_vm_steps_estimate": 0
               }
             ],
@@ -4833,18 +4833,18 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.0508999559097,
-              "index_build_ms": 0.001400010660290718,
-              "version": "3.50.4"
+              "copy_ms": 23.279900000034104,
+              "index_build_ms": 0.0021219998416199815,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_indexed"
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 0.13719999697059393,
-            "median_ms": 0.09919999865815043,
-            "min_ms": 0.0836000544950366,
+            "max_ms": 0.11847699988720706,
+            "median_ms": 0.08261199991466128,
+            "min_ms": 0.06270999983826187,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -4862,7 +4862,7 @@
               ],
               "complete": true,
               "encoded_bytes": 228,
-              "milliseconds": 0.09919999865815043,
+              "milliseconds": 0.06270999983826187,
               "multiset_sha256": "e5790961acf8719733e49b6e7ecc46dd11a0ea079dc6d3783d220d4f8f195dd6",
               "ordered_sha256": "e5790961acf8719733e49b6e7ecc46dd11a0ea079dc6d3783d220d4f8f195dd6",
               "preview": [
@@ -4921,23 +4921,23 @@
             },
             "samples": [
               {
-                "milliseconds": 0.10579999070614576,
+                "milliseconds": 0.08261199991466128,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.08560001151636243,
+                "milliseconds": 0.11847699988720706,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.0836000544950366,
+                "milliseconds": 0.07422499993481324,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.13719999697059393,
+                "milliseconds": 0.0853030001053412,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.09919999865815043,
+                "milliseconds": 0.06270999983826187,
                 "sqlite_vm_steps_estimate": 0
               }
             ],
@@ -4950,9 +4950,9 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.16019997326657,
-              "index_build_ms": 0.0036999699659645557,
-              "version": "3.50.4"
+              "copy_ms": 23.54081000021324,
+              "index_build_ms": 0.0013139997463440523,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_scan"
@@ -4962,17 +4962,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:33.356032+00:00",
+          "at": "2026-12-25T07:13:25.685393+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:33.497793+00:00",
+          "at": "2026-12-25T07:13:25.823215+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:34.172315+00:00",
+          "at": "2026-12-25T07:13:26.431265+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }
@@ -4981,7 +4981,7 @@
     {
       "example": "nulls",
       "sequence": 4,
-      "id": "b93732a8-c5fa-4e64-b5e3-b1da6f1ac226",
+      "id": "c83dddfa-b6f6-4b22-a12d-9d6a582ddbdd",
       "request_key": "demo-nulls",
       "fingerprint": "5accccb206d667ada86f3e46b05cbd351b42721ca1a7a1128dbd27792de876f7",
       "request": {
@@ -4997,9 +4997,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:34.179828+00:00",
-      "started": "2026-11-29T20:48:34.188664+00:00",
-      "finished": "2026-11-29T20:48:36.069957+00:00",
+      "created": "2026-12-25T07:13:26.497215+00:00",
+      "started": "2026-12-25T07:13:26.660726+00:00",
+      "finished": "2026-12-25T07:13:28.680585+00:00",
       "result": {
         "comparisons": {
           "duckdb": {
@@ -5024,12 +5024,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "read",
         "measurement": {
@@ -5041,7 +5041,7 @@
             "sqlite_indexed",
             "duckdb"
           ],
-          "per_query_seconds": 10.0,
+          "per_query_seconds": 2.0,
           "preview_rows": 100,
           "result_byte_cap": 4194304,
           "result_row_cap": 20000,
@@ -5056,9 +5056,9 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 4.957899975124747,
-            "median_ms": 3.909399965777993,
-            "min_ms": 3.5887000267393887,
+            "max_ms": 4.509099000188144,
+            "median_ms": 4.3201210000916035,
+            "min_ms": 4.031516000395641,
             "plan": {
               "format": "duckdb_physical_json",
               "nodes": [
@@ -5111,7 +5111,7 @@
               ],
               "complete": true,
               "encoded_bytes": 90,
-              "milliseconds": 4.957899975124747,
+              "milliseconds": 4.031516000395641,
               "multiset_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "ordered_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "preview": [
@@ -5138,23 +5138,23 @@
             },
             "samples": [
               {
-                "milliseconds": 3.9346000412479043,
+                "milliseconds": 4.449634000138758,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.861400007735938,
+                "milliseconds": 4.509099000188144,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.909399965777993,
+                "milliseconds": 4.3201210000916035,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 3.5887000267393887,
+                "milliseconds": 4.179176999969059,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 4.957899975124747,
+                "milliseconds": 4.031516000395641,
                 "sqlite_vm_steps_estimate": null
               }
             ],
@@ -5171,7 +5171,7 @@
                 "memory_limit": "128MB",
                 "threads": "1"
               },
-              "copy_ms": 6.272399972658604,
+              "copy_ms": 5.0345350000498,
               "index_build_ms": 0,
               "version": "2.0.1"
             },
@@ -5180,9 +5180,9 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 40.26889998931438,
-            "median_ms": 38.33360003773123,
-            "min_ms": 37.47550002299249,
+            "max_ms": 51.74846899990371,
+            "median_ms": 42.73930899989864,
+            "min_ms": 38.65407800003595,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -5202,7 +5202,7 @@
               ],
               "complete": true,
               "encoded_bytes": 90,
-              "milliseconds": 37.47550002299249,
+              "milliseconds": 51.74846899990371,
               "multiset_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "ordered_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "preview": [
@@ -5229,23 +5229,23 @@
             },
             "samples": [
               {
-                "milliseconds": 38.10790000716224,
+                "milliseconds": 42.92357100030131,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 39.39569997601211,
+                "milliseconds": 42.73930899989864,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 38.33360003773123,
+                "milliseconds": 39.39796299982845,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 40.26889998931438,
+                "milliseconds": 38.65407800003595,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 37.47550002299249,
+                "milliseconds": 51.74846899990371,
                 "sqlite_vm_steps_estimate": 7167000
               }
             ],
@@ -5258,18 +5258,18 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 27.546800032723695,
-              "index_build_ms": 418.0996000068262,
-              "version": "3.50.4"
+              "copy_ms": 24.716552999962005,
+              "index_build_ms": 576.6651469998578,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_indexed"
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 90.9632999682799,
-            "median_ms": 85.3410999989137,
-            "min_ms": 84.56499996827915,
+            "max_ms": 104.11689100010335,
+            "median_ms": 98.03317200021411,
+            "min_ms": 95.73870399981388,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -5289,7 +5289,7 @@
               ],
               "complete": true,
               "encoded_bytes": 90,
-              "milliseconds": 90.9632999682799,
+              "milliseconds": 100.35812999967675,
               "multiset_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "ordered_sha256": "b07621cb2cc9d8d9143ebb5c7abf35bcc84c5252748df318fc43c9947489ca7f",
               "preview": [
@@ -5316,23 +5316,23 @@
             },
             "samples": [
               {
-                "milliseconds": 84.92709998972714,
+                "milliseconds": 95.73870399981388,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 87.02109998557717,
+                "milliseconds": 96.08031100015069,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 84.56499996827915,
+                "milliseconds": 98.03317200021411,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 85.3410999989137,
+                "milliseconds": 104.11689100010335,
                 "sqlite_vm_steps_estimate": 7167000
               },
               {
-                "milliseconds": 90.9632999682799,
+                "milliseconds": 100.35812999967675,
                 "sqlite_vm_steps_estimate": 7167000
               }
             ],
@@ -5345,9 +5345,9 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 28.56070001143962,
-              "index_build_ms": 0.002600019797682762,
-              "version": "3.50.4"
+              "copy_ms": 22.97022399989146,
+              "index_build_ms": 0.0020500001483014785,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_scan"
@@ -5357,17 +5357,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:34.179875+00:00",
+          "at": "2026-12-25T07:13:26.497282+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:34.188701+00:00",
+          "at": "2026-12-25T07:13:26.660802+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:36.070136+00:00",
+          "at": "2026-12-25T07:13:28.680964+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }
@@ -5376,7 +5376,7 @@
     {
       "example": "write",
       "sequence": 5,
-      "id": "6a258592-0ba2-40c1-a348-15a5744141a9",
+      "id": "debacbf6-b481-444f-88e5-60c916e35396",
       "request_key": "demo-write",
       "fingerprint": "9f49a035da3ee8d35a3b597a6eeb7ec583ebe27ae24cf9c672a44ea2e1805421",
       "request": {
@@ -5392,9 +5392,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:36.125983+00:00",
-      "started": "2026-11-29T20:48:36.298108+00:00",
-      "finished": "2026-11-29T20:48:44.488465+00:00",
+      "created": "2026-12-25T07:13:28.722525+00:00",
+      "started": "2026-12-25T07:13:28.914618+00:00",
+      "finished": "2026-12-25T07:13:36.414521+00:00",
       "result": {
         "comparisons": {
           "all_variants": {
@@ -5403,12 +5403,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "write",
         "measurement": {
@@ -5432,24 +5432,24 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 88.21149996947497,
-            "median_ms": 83.00440001767129,
-            "min_ms": 80.51040000282228,
+            "max_ms": 73.89805499997237,
+            "median_ms": 68.93314199987799,
+            "min_ms": 68.15233099996476,
             "samples": [
               {
-                "milliseconds": 87.19379996182397
+                "milliseconds": 73.89805499997237
               },
               {
-                "milliseconds": 88.21149996947497
+                "milliseconds": 68.35201800004143
               },
               {
-                "milliseconds": 83.00440001767129
+                "milliseconds": 68.93314199987799
               },
               {
-                "milliseconds": 80.51040000282228
+                "milliseconds": 72.21963700021661
               },
               {
-                "milliseconds": 82.72199996281415
+                "milliseconds": 68.15233099996476
               }
             ],
             "trials": [
@@ -5471,7 +5471,7 @@
                     "memory_limit": "128MB",
                     "threads": "1"
                   },
-                  "copy_ms": 7.042800018098205,
+                  "copy_ms": 5.390735999753815,
                   "index_build_ms": 0,
                   "version": "2.0.1"
                 },
@@ -5495,7 +5495,7 @@
                     "memory_limit": "128MB",
                     "threads": "1"
                   },
-                  "copy_ms": 6.077300000470132,
+                  "copy_ms": 4.868112999702134,
                   "index_build_ms": 0,
                   "version": "2.0.1"
                 },
@@ -5519,7 +5519,7 @@
                     "memory_limit": "128MB",
                     "threads": "1"
                   },
-                  "copy_ms": 5.666199955157936,
+                  "copy_ms": 6.016277000071568,
                   "index_build_ms": 0,
                   "version": "2.0.1"
                 },
@@ -5543,7 +5543,7 @@
                     "memory_limit": "128MB",
                     "threads": "1"
                   },
-                  "copy_ms": 6.1311000026762486,
+                  "copy_ms": 5.312170999786758,
                   "index_build_ms": 0,
                   "version": "2.0.1"
                 },
@@ -5567,7 +5567,7 @@
                     "memory_limit": "128MB",
                     "threads": "1"
                   },
-                  "copy_ms": 5.5757000227458775,
+                  "copy_ms": 5.273632999887923,
                   "index_build_ms": 0,
                   "version": "2.0.1"
                 },
@@ -5578,24 +5578,24 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 14.414300036150962,
-            "median_ms": 12.992900039535016,
-            "min_ms": 9.804199973586947,
+            "max_ms": 8.828877999803808,
+            "median_ms": 7.561378999980661,
+            "min_ms": 6.384902999798214,
             "samples": [
               {
-                "milliseconds": 14.414300036150962
+                "milliseconds": 7.835948999854736
               },
               {
-                "milliseconds": 9.804199973586947
+                "milliseconds": 6.384902999798214
               },
               {
-                "milliseconds": 12.536399997770786
+                "milliseconds": 8.828877999803808
               },
               {
-                "milliseconds": 12.992900039535016
+                "milliseconds": 7.561378999980661
               },
               {
-                "milliseconds": 13.025399995967746
+                "milliseconds": 6.6222289997313055
               }
             ],
             "trials": [
@@ -5613,9 +5613,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 26.382300013210624,
-                  "index_build_ms": 653.0561999534257,
-                  "version": "3.50.4"
+                  "copy_ms": 22.786564999933034,
+                  "index_build_ms": 733.629707000091,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5633,9 +5633,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 40.3783000074327,
-                  "index_build_ms": 779.3659000308253,
-                  "version": "3.50.4"
+                  "copy_ms": 21.385478999945917,
+                  "index_build_ms": 836.6107189999639,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5653,9 +5653,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 25.426900014281273,
-                  "index_build_ms": 626.8277000053786,
-                  "version": "3.50.4"
+                  "copy_ms": 22.394154000267008,
+                  "index_build_ms": 832.7241850001883,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5673,9 +5673,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 29.868700017686933,
-                  "index_build_ms": 766.7561999987811,
-                  "version": "3.50.4"
+                  "copy_ms": 22.642447999714932,
+                  "index_build_ms": 821.6528550001385,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5693,9 +5693,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 30.170600046403706,
-                  "index_build_ms": 860.3579999762587,
-                  "version": "3.50.4"
+                  "copy_ms": 23.986737000086578,
+                  "index_build_ms": 786.8601749996742,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               }
@@ -5704,24 +5704,24 @@
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 2.6575999800115824,
-            "median_ms": 2.4100999580696225,
-            "min_ms": 2.1643000072799623,
+            "max_ms": 1.8847979999918607,
+            "median_ms": 1.2566049999804818,
+            "min_ms": 1.1595029995987716,
             "samples": [
               {
-                "milliseconds": 2.4100999580696225
+                "milliseconds": 1.2195210001664236
               },
               {
-                "milliseconds": 2.1643000072799623
+                "milliseconds": 1.2566049999804818
               },
               {
-                "milliseconds": 2.6575999800115824
+                "milliseconds": 1.8847979999918607
               },
               {
-                "milliseconds": 2.2291000350378454
+                "milliseconds": 1.3432320001811604
               },
               {
-                "milliseconds": 2.427699975669384
+                "milliseconds": 1.1595029995987716
               }
             ],
             "trials": [
@@ -5739,9 +5739,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 29.453299997840077,
-                  "index_build_ms": 0.000900006853044033,
-                  "version": "3.50.4"
+                  "copy_ms": 23.43842099980975,
+                  "index_build_ms": 0.0011619999895629007,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5759,9 +5759,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 29.832899977918714,
-                  "index_build_ms": 0.001100008375942707,
-                  "version": "3.50.4"
+                  "copy_ms": 23.178601000381605,
+                  "index_build_ms": 0.0009230002433469053,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5779,9 +5779,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 28.221899992786348,
-                  "index_build_ms": 0.001200009137392044,
-                  "version": "3.50.4"
+                  "copy_ms": 23.215783000068768,
+                  "index_build_ms": 0.001204999989568023,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5799,9 +5799,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 29.07519997097552,
-                  "index_build_ms": 0.0010999501682817936,
-                  "version": "3.50.4"
+                  "copy_ms": 20.40136900041034,
+                  "index_build_ms": 0.0008259999049187172,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               },
@@ -5819,9 +5819,9 @@
                     "statement_cache": 0,
                     "synchronous": "FULL"
                   },
-                  "copy_ms": 34.035999968182296,
-                  "index_build_ms": 0.001200009137392044,
-                  "version": "3.50.4"
+                  "copy_ms": 22.256848999859358,
+                  "index_build_ms": 0.0014180000107444357,
+                  "version": "3.53.1"
                 },
                 "updated_rows": 200
               }
@@ -5833,17 +5833,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:36.126034+00:00",
+          "at": "2026-12-25T07:13:28.722582+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:36.298164+00:00",
+          "at": "2026-12-25T07:13:28.914690+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:44.488689+00:00",
+          "at": "2026-12-25T07:13:36.414890+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }
@@ -5852,7 +5852,7 @@
     {
       "example": "community",
       "sequence": 6,
-      "id": "5616ae4d-e096-4a75-a59b-2a3e813bb00f",
+      "id": "bd1c7374-6a58-469a-aff0-7f0ce1103d1f",
       "request_key": "demo-community",
       "fingerprint": "18b7eb6116a25bce36a95a41ae0d71c8d2cebb36e0a7210177e79b875caa0b99",
       "request": {
@@ -5871,9 +5871,9 @@
       },
       "source_hash": "2277ea710506b4ddf366ec2f380003826ca9e7dd885ab15ae0d4f827d52396cc",
       "status": "completed",
-      "created": "2026-11-29T20:48:44.520942+00:00",
-      "started": "2026-11-29T20:48:44.698731+00:00",
-      "finished": "2026-11-29T20:48:46.154224+00:00",
+      "created": "2026-12-25T07:13:36.518566+00:00",
+      "started": "2026-12-25T07:13:36.618306+00:00",
+      "finished": "2026-12-25T07:13:38.036485+00:00",
       "result": {
         "comparisons": {
           "duckdb": {
@@ -5898,12 +5898,12 @@
           }
         },
         "host": {
-          "logical_cpus": 12,
-          "machine": "AMD64",
-          "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
-          "python": "3.13.17",
-          "release": "11",
-          "system": "Windows"
+          "logical_cpus": 2,
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "python": "3.13.18",
+          "release": "6.18.44-fc-v5705",
+          "system": "Linux"
         },
         "kind": "read",
         "measurement": {
@@ -5915,7 +5915,7 @@
             "sqlite_scan",
             "sqlite_indexed"
           ],
-          "per_query_seconds": 10.0,
+          "per_query_seconds": 2.0,
           "preview_rows": 100,
           "result_byte_cap": 4194304,
           "result_row_cap": 20000,
@@ -5930,9 +5930,9 @@
         "variants": {
           "duckdb": {
             "error": null,
-            "max_ms": 3.196000005118549,
-            "median_ms": 2.898500009905547,
-            "min_ms": 2.797699999064207,
+            "max_ms": 2.450673000112147,
+            "median_ms": 2.029235999998491,
+            "min_ms": 1.979397000013705,
             "plan": {
               "format": "duckdb_physical_json",
               "nodes": [
@@ -6065,7 +6065,7 @@
               ],
               "complete": true,
               "encoded_bytes": 1684,
-              "milliseconds": 2.898500009905547,
+              "milliseconds": 1.9907270002477162,
               "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "preview": [
@@ -6424,23 +6424,23 @@
             },
             "samples": [
               {
-                "milliseconds": 3.196000005118549,
+                "milliseconds": 2.450673000112147,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.797699999064207,
+                "milliseconds": 1.979397000013705,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.9763999627903104,
+                "milliseconds": 2.029235999998491,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.8565999818965793,
+                "milliseconds": 2.0919660000799922,
                 "sqlite_vm_steps_estimate": null
               },
               {
-                "milliseconds": 2.898500009905547,
+                "milliseconds": 1.9907270002477162,
                 "sqlite_vm_steps_estimate": null
               }
             ],
@@ -6457,7 +6457,7 @@
                 "memory_limit": "128MB",
                 "threads": "1"
               },
-              "copy_ms": 5.842700018547475,
+              "copy_ms": 4.611540000041714,
               "index_build_ms": 0,
               "version": "2.0.1"
             },
@@ -6466,9 +6466,9 @@
           },
           "sqlite_indexed": {
             "error": null,
-            "max_ms": 0.16559998039156199,
-            "median_ms": 0.14129996998235583,
-            "min_ms": 0.13649999164044857,
+            "max_ms": 0.2698700000109966,
+            "median_ms": 0.16754899979787297,
+            "min_ms": 0.12629499997274252,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -6487,7 +6487,7 @@
               ],
               "complete": true,
               "encoded_bytes": 1684,
-              "milliseconds": 0.13649999164044857,
+              "milliseconds": 0.2054080000561953,
               "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "preview": [
@@ -6846,23 +6846,23 @@
             },
             "samples": [
               {
-                "milliseconds": 0.16559998039156199,
+                "milliseconds": 0.12629499997274252,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.14259997988119721,
+                "milliseconds": 0.2698700000109966,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.14129996998235583,
+                "milliseconds": 0.16754899979787297,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.1382000045850873,
+                "milliseconds": 0.13985500027047237,
                 "sqlite_vm_steps_estimate": 0
               },
               {
-                "milliseconds": 0.13649999164044857,
+                "milliseconds": 0.2054080000561953,
                 "sqlite_vm_steps_estimate": 0
               }
             ],
@@ -6875,18 +6875,18 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.696600041352212,
-              "index_build_ms": 406.7743999767117,
-              "version": "3.50.4"
+              "copy_ms": 23.563153999930364,
+              "index_build_ms": 494.9310020001576,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_indexed"
           },
           "sqlite_scan": {
             "error": null,
-            "max_ms": 62.056199996732175,
-            "median_ms": 61.4258999703452,
-            "min_ms": 59.67149999924004,
+            "max_ms": 52.6367110001047,
+            "median_ms": 52.454874999966705,
+            "min_ms": 51.46519100026126,
             "plan": {
               "format": "sqlite_eqp",
               "nodes": [
@@ -6910,7 +6910,7 @@
               ],
               "complete": true,
               "encoded_bytes": 1684,
-              "milliseconds": 60.74889999581501,
+              "milliseconds": 52.63597099974504,
               "multiset_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "ordered_sha256": "17852cca8a5d26294dad8c97a380349689bb84c4196cd597cc57fc045dd533de",
               "preview": [
@@ -7269,23 +7269,23 @@
             },
             "samples": [
               {
-                "milliseconds": 61.927500006277114,
+                "milliseconds": 52.454874999966705,
                 "sqlite_vm_steps_estimate": 1446000
               },
               {
-                "milliseconds": 59.67149999924004,
+                "milliseconds": 51.46519100026126,
                 "sqlite_vm_steps_estimate": 1446000
               },
               {
-                "milliseconds": 62.056199996732175,
+                "milliseconds": 52.29833299972597,
                 "sqlite_vm_steps_estimate": 1446000
               },
               {
-                "milliseconds": 61.4258999703452,
+                "milliseconds": 52.6367110001047,
                 "sqlite_vm_steps_estimate": 1446000
               },
               {
-                "milliseconds": 60.74889999581501,
+                "milliseconds": 52.63597099974504,
                 "sqlite_vm_steps_estimate": 1446000
               }
             ],
@@ -7298,9 +7298,9 @@
                 "statement_cache": 0,
                 "synchronous": "FULL"
               },
-              "copy_ms": 24.024799990002066,
-              "index_build_ms": 0.002500019036233425,
-              "version": "3.50.4"
+              "copy_ms": 21.190389999901527,
+              "index_build_ms": 0.001897999936772976,
+              "version": "3.53.1"
             },
             "stable": true,
             "variant": "sqlite_scan"
@@ -7310,17 +7310,17 @@
       "error": null,
       "events": [
         {
-          "at": "2026-11-29T20:48:44.520989+00:00",
+          "at": "2026-12-25T07:13:36.518638+00:00",
           "status": "queued",
           "detail": "Accepted with immutable source and request fingerprint"
         },
         {
-          "at": "2026-11-29T20:48:44.698776+00:00",
+          "at": "2026-12-25T07:13:36.618387+00:00",
           "status": "running",
           "detail": "Owned isolated worker started; variant order rotates by catalog sequence"
         },
         {
-          "at": "2026-11-29T20:48:46.154477+00:00",
+          "at": "2026-12-25T07:13:38.036978+00:00",
           "status": "completed",
           "detail": "Complete worker artifact published atomically"
         }

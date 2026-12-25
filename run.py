@@ -18,8 +18,8 @@ ASSETS = {
     "/": ("index.html", "text/html"),
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
-    "/fonts/SpaceGrotesk.ttf": ("assets/fonts/SpaceGrotesk.ttf", "font/ttf"),
-    "/fonts/JetBrainsMono.ttf": ("assets/fonts/JetBrainsMono.ttf", "font/ttf"),
+    "/fonts/Anybody.woff2": ("assets/fonts/Anybody.woff2", "font/woff2"),
+    "/fonts/RethinkSans.woff2": ("assets/fonts/RethinkSans.woff2", "font/woff2"),
 }
 
 

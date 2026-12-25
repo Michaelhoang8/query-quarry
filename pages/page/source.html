@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many pages did it turn?</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:400 800}
+:root{--ink:#17171c;--lit:#c8ff00;--grey:#ececf1;--soft:#55555f;--pink:#ff3d8b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:450 1.13rem/1.5 Text,sans-serif}
+h1,h2,.big{font-family:Show,sans-serif;font-weight:900;font-stretch:135%;margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7.2vw,6.6rem);max-width:12ch}
+h2{font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.1}
+p{margin:0;max-width:64ch}
+button{font:inherit;color:inherit;cursor:pointer;text-align:left}
+:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.in{max-width:1360px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+header{background:var(--lit)}
+header .in{padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(26px,4vw,48px);display:grid;gap:22px}
+header p{font-size:1.32rem;max-width:56ch;font-weight:550}
+.desk{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;padding-top:40px;align-items:start}
+.desk>div:first-child{display:grid;gap:32px}
+.list{display:grid;margin-top:14px}
+.list button{border:0;background:none;padding:12px 12px;border-top:2px solid var(--ink);font-weight:600;line-height:1.3;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.list button:last-child{border-bottom:2px solid var(--ink)}
+.list button:hover{background:var(--grey)}
+#questions button[aria-pressed=true]{background:var(--ink);color:#fff}
+#questions small{font-size:1rem;font-weight:500;font-variant-numeric:tabular-nums}
+#indexes i{width:46px;height:26px;border:2.5px solid var(--ink);border-radius:15px;position:relative;background:#fff}
+#indexes i::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:var(--ink);left:3px;top:3px;transition:left .15s}
+#indexes [aria-pressed=true] i{background:var(--lit)}
+#indexes [aria-pressed=true] i::after{left:23px}
+.big{font-size:clamp(3rem,8.6vw,7.4rem);font-variant-numeric:tabular-nums}
+.says{font-size:1.28rem;font-weight:600;margin-top:12px}
+.why{margin-top:8px;color:var(--soft)}
+.book{margin-top:24px;display:grid;gap:18px}
+.part{min-width:0}
+.part h3{margin:0 0 6px;font:600 1.05rem/1.3 Text,sans-serif;display:flex;justify-content:space-between;gap:16px}
+.part h3 span{font-weight:500;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%}
+pre{margin:22px 0 0;background:var(--grey);padding:16px 18px;overflow:auto;font:500 1rem/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.cost{background:var(--ink);color:#fff;margin-top:56px;padding:52px 0}
+.cost .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px 60px;align-items:center}
+.cost p{margin-top:16px}
+.cost b{color:var(--lit)}
+svg text{font:500 15px Text,sans-serif;fill:#fff}
+svg circle{cursor:pointer}
+.end{padding-top:52px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start}
+.end>div{display:grid;gap:14px}
+summary{cursor:pointer;font-weight:700}
+details{border-top:2px solid var(--ink);padding-top:14px}
+details ul{padding-left:22px;margin:10px 0 0;display:grid;gap:7px}
+a{color:#3a37c9}
+@media(max-width:980px){.desk,.cost .in,.end{grid-template-columns:minmax(0,1fr)}.desk{gap:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="in"><h1>How many pages did it turn?</h1>
+<p>A database is a very long book. This one lists 475,418 real building permits on 17,976 pages. Ask it something and see which pages it has to open to find out.</p></div></header>
+<main class="in desk">
+<div><section><h2>Ask it something</h2><div class="list" id="questions"></div></section>
+<section><h2>Add an index at the back</h2><div class="list" id="indexes"></div></section></div>
+<div><div class="big" id="count"></div><p class="says" id="says"></p><p class="why" id="why"></p>
+<div class="book" id="book"></div><pre id="sql" tabindex="0"></pre></div>
+</main>
+<section class="cost"><div class="in"><div><h2>An index isn’t free</h2><p id="price"></p><p>Every dot is one mix of indexes. Further left means fewer pages turned for all six questions. Lower means less work when new permits come in. Click a dot to try that mix.</p></div><div id="chart"></div></div></section>
+<section class="in end"><div><h2>What helps, and what doesn’t</h2>
+<p>An index is a sorted list with page numbers, like the one at the back of a cookbook. It’s quick when you want a few things that sit together in that list.</p>
+<p>It doesn’t help much when the answer is scattered across thousands of pages, and it doesn’t help at all when the list is sorted by something else. A list of dates starts with the year, so it can’t take you to every Christmas.</p></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>These are real page reads from SQLite. A small layer between it and the file wrote down every page it asked for, starting with nothing in memory.</li>
+<li>One page is 4,096 bytes.</li>
+<li>In real life a busy database keeps many pages in memory, so turning fewer pages matters most when the data is bigger than the memory.</li>
+<li>The times are from one computer with the file already in memory. On a slow disk the gaps would be much bigger.</li>
+<li>SQLite picks which index to use. It doesn’t always use every one you add.</li></ul></details>
+<p>Permits: City of Calgary, 2000 to 2025. Contains information licensed under the <a href="https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa">Open Government Licence – City of Calgary</a>.</p></div></section>
+<script>
+const DATA=@@DATA@@;
+@@CODE@@
+</script>
+</html>

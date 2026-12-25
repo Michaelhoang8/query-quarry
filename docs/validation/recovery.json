@@ -9,7 +9,7 @@
   },
   "pre_restart_status": "running",
   "post_restart_status": "interrupted",
-  "parent_death_worker_exit_observed_ms": 20.472000003792346,
+  "parent_death_worker_exit_observed_ms": 0.13445800004774355,
   "interrupted_request_replayed_without_new_job": true,
   "concurrent_requests": 12,
   "created_experiments": 1,

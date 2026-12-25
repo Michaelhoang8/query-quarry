@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Query Quarry — execution plans</title>
+    <title>Query Quarry</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -17,17 +17,17 @@
         ></a
       >
       <div class="dataset-heading">
-        <span class="eyebrow">SOURCE / CALGARY OPEN DATA</span><strong>Building permits</strong
-        ><span id="dataset-caption">Opening verified workspace…</span>
+        <span class="eyebrow">Real records</span><strong>Building permits</strong
+        ><span id="dataset-caption">Loading</span>
       </div>
       <nav>
-        <button id="source-open">Source & schema</button
-        ><button id="history-open">Experiments <span id="history-count">0</span></button>
+        <button id="source-open">About the data</button
+        ><button id="history-open">Past runs <span id="history-count">0</span></button>
       </nav>
     </header>
     <main>
       <div class="workspace-heading">
-        <h1>Execution plans<span>.</span></h1>
+        <h1>Ask three ways</h1>
         <div class="workspace-status">
           <i id="connection-dot"></i><span id="connection">Connecting</span>
         </div>
@@ -35,10 +35,10 @@
       <div class="bench">
         <section class="editor-panel" aria-labelledby="editor-title">
           <div class="section-heading">
-            <h2 id="editor-title">Query</h2>
-            <select id="example" aria-label="Load query example"></select>
+            <h2 id="editor-title">Your question</h2>
+            <select id="example" aria-label="Load an example"></select>
           </div>
-          <label class="name-label" for="experiment-name">EXPERIMENT NAME</label
+          <label class="name-label" for="experiment-name">Name</label
           ><input id="experiment-name" maxlength="100" autocomplete="off" />
           <div id="read-fields">
             <div class="sql-shell">
@@ -51,8 +51,8 @@
               ></textarea>
             </div>
             <details class="parameters" open>
-              <summary>Bound parameters <span>$name</span></summary>
-              <label class="parameter-label" for="parameters">Named parameter values (JSON)</label>
+              <summary>Values to fill in <span>$name</span></summary>
+              <label class="parameter-label" for="parameters">As JSON</label>
               <textarea
                 id="parameters"
                 aria-label="Named parameters as JSON"
@@ -63,117 +63,116 @@
           </div>
           <div id="write-fields" hidden>
             <div class="write-spec">
-              <span>DISPOSABLE COPY</span><strong>UPDATE permits</strong
+              <span>On a spare copy</span><strong>UPDATE permits</strong
               ><code>SET cost_cents = cost_cents + 1</code>
               <p>
-                The first non-null cost rows, ordered by row ID. Rollback and exact committed values
-                are checked in each trial.
+                Adds one cent to the first few permits. Each run is undone once and then done for real, and
+                both are checked.
               </p>
             </div>
             <label class="batch-label"
-              >Rows per transaction
+              >How many rows at once
               <input id="batch-size" type="number" min="1" max="1000" value="200"
             /></label>
           </div>
-          <fieldset id="indexes"><legend>SQLite index candidates</legend></fieldset>
+          <fieldset id="indexes"><legend>Indexes for SQLite</legend></fieldset>
           <div class="run-controls">
             <label
-              >Repetitions
+              >Run it this many times
               <select id="runs">
                 <option>3</option>
                 <option selected>5</option>
                 <option>7</option>
               </select></label
-            ><button id="run" class="primary">Run experiment</button>
+            ><button id="run" class="primary">Run it</button>
           </div>
           <div id="pending-retry" hidden>
-            <p>The last submission has no confirmed response.</p>
-            <button id="retry">Retry the same request</button
-            ><button id="discard">Discard local retry</button>
+            <p>The last run never answered.</p>
+            <button id="retry">Try it again</button
+            ><button id="discard">Forget it</button>
           </div>
           <p id="status" class="status" role="status" aria-live="polite">
-            Queries execute locally against the pinned public dataset.
+            Everything runs on this computer.
           </p>
         </section>
         <section class="plan-panel" aria-labelledby="plans-title">
           <div class="section-heading">
-            <h2 id="plans-title">Plan comparison</h2>
-            <span class="plan-key"><i></i> Physical operators</span>
+            <h2 id="plans-title">How each one finds the answer</h2>
+            <span class="plan-key"><i></i> Steps</span>
           </div>
           <div class="experiment-toolbar">
             <div>
-              <span id="active-status" class="state">NOT RUN</span
-              ><strong id="active-name">No saved result selected</strong>
+              <span id="active-status" class="state">Not run yet</span
+              ><strong id="active-name">Nothing picked</strong>
             </div>
-            <button id="cancel" hidden>Cancel run</button
-            ><button id="restore" disabled>Load inputs</button
-            ><button id="export" disabled>Export JSON</button>
+            <button id="cancel" hidden>Stop</button
+            ><button id="restore" disabled>Use this one again</button
+            ><button id="export" disabled>Download</button>
           </div>
           <div id="result-binding" class="binding">
-            A result stays bound to its submitted SQL, parameters and source bytes.
+            Changing the question doesn’t change a saved result.
           </div>
           <div class="plan-selectors">
             <label
-              >LEFT<select id="left-variant">
-                <option value="sqlite_scan">SQLite · primary keys</option>
-                <option value="sqlite_indexed">SQLite · selected indexes</option>
-                <option value="duckdb">DuckDB · column store</option>
+              >Left<select id="left-variant">
+                <option value="sqlite_scan">SQLite, no indexes</option>
+                <option value="sqlite_indexed">SQLite, with your indexes</option>
+                <option value="duckdb">DuckDB</option>
               </select></label
             ><span aria-hidden="true">⇄</span
             ><label
-              >RIGHT<select id="right-variant">
-                <option value="sqlite_indexed">SQLite · selected indexes</option>
-                <option value="duckdb">DuckDB · column store</option>
-                <option value="sqlite_scan">SQLite · primary keys</option>
+              >Right<select id="right-variant">
+                <option value="sqlite_indexed">SQLite, with your indexes</option>
+                <option value="duckdb">DuckDB</option>
+                <option value="sqlite_scan">SQLite, no indexes</option>
               </select></label
             >
           </div>
           <div class="plan-pair">
             <div id="left-plan" class="plan-tree">
-              <p class="empty">Run a query to inspect its actual execution plan.</p>
+              <p class="empty">Run something to see the steps.</p>
             </div>
             <div id="right-plan" class="plan-tree">
-              <p class="empty">SQLite EXPLAIN QUERY PLAN<br />DuckDB physical plan JSON</p>
+              <p class="empty">The steps show up here.</p>
             </div>
           </div>
           <div class="agreement" id="agreement">
             <span class="agreement-icon">—</span>
             <div>
-              <strong>Results not compared yet</strong
-              ><span>Full typed rows are compared before any equality claim.</span>
+              <strong>Not compared yet</strong
+              ><span>Every row gets compared.</span>
             </div>
           </div>
         </section>
       </div>
       <section class="measurement-panel" aria-labelledby="timing-title">
         <div class="section-heading">
-          <h2 id="timing-title">Measurements</h2>
-          <span id="timing-region">EXECUTE + FETCH + ENCODE / MILLISECONDS</span>
+          <h2 id="timing-title">How long it took</h2>
+          <span id="timing-region">Milliseconds</span>
         </div>
         <div id="timings" class="timing-rows">
-          <p class="empty">Measured repetitions and setup costs will appear here.</p>
+          <p class="empty">Times show up here.</p>
         </div>
         <details id="conditions">
-          <summary>Measurement conditions</summary>
+          <summary>How it’s timed</summary>
           <p id="conditions-text">
-            The OS file cache is not cleared. Copies and index setup are outside the timed query
-            region. These measurements describe this local workload.
+            Making the copies and indexes isn’t counted. The files may already be in memory.
           </p>
         </details>
       </section>
       <section class="results-panel" aria-labelledby="rows-title">
         <div class="section-heading">
-          <h2 id="rows-title">Results</h2>
-          <span id="row-caption">No result</span>
+          <h2 id="rows-title">What came back</h2>
+          <span id="row-caption">Nothing yet</span>
         </div>
         <div class="result-tabs">
-          <button class="selected" data-view="preview">Row preview</button
-          ><button data-view="difference">Typed differences</button
-          ><button data-view="events">Run events</button
-          ><button data-view="request">Saved inputs</button>
+          <button class="selected" data-view="preview">Rows</button
+          ><button data-view="difference">Differences</button
+          ><button data-view="events">What happened</button
+          ><button data-view="request">What was asked</button>
         </div>
         <div id="result-content" class="result-content">
-          <p class="empty">Select a completed experiment to inspect its data.</p>
+          <p class="empty">Pick a finished run to see its rows.</p>
         </div>
       </section>
       <footer>
@@ -185,7 +184,7 @@
             rel="noreferrer"
             >Open Government Licence – City of Calgary</a
           >.</span
-        ><span>LOCAL EXPERIMENT / NOT A DATABASE RANKING</span>
+        ><span>One computer, one set of data. Not a ranking of databases.</span>
       </footer>
     </main>
     <dialog id="drawer">

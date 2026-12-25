@@ -1,29 +1,30 @@
 @font-face {
-  font-family: SpaceGrotesk;
-  src: url('/fonts/SpaceGrotesk.ttf') format('truetype');
-  font-weight: 300 700;
+  font-family: Anybody;
+  src: url('/fonts/Anybody.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
   font-display: swap;
 }
 @font-face {
-  font-family: JetBrainsMono;
-  src: url('/fonts/JetBrainsMono.ttf') format('truetype');
-  font-weight: 100 800;
+  font-family: RethinkSans;
+  src: url('/fonts/RethinkSans.woff2') format('woff2');
+  font-weight: 400 800;
   font-display: swap;
 }
 :root {
-  font-family: SpaceGrotesk, sans-serif;
-  font-size: 16px;
-  color-scheme: dark;
-  color: #e5eedf;
-  background: #101a15;
+  font-family: RethinkSans, sans-serif;
+  font-size: 18px;
+  color-scheme: light;
+  color: #17171c;
+  background: #ffffff;
   font-synthesis: none;
-  --ink: #e5eedf;
-  --muted: #a3b59f;
-  --line: #354b39;
-  --paper: #1a2920;
-  --lime: #c7e96f;
-  --teal: #80cbb0;
-  --mono: JetBrainsMono, monospace;
+  --ink: #17171c;
+  --muted: #55555f;
+  --line: #ececf1;
+  --paper: #f6f6f9;
+  --lime: #3a6600;
+  --teal: #3a6600;
+  --mono: ui-monospace, Consolas, monospace;
 }
 * {
   box-sizing: border-box;
@@ -56,7 +57,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #c7e96f;
+  outline: 3px solid #3a6600;
   outline-offset: 3px;
 }
 button {
@@ -64,10 +65,10 @@ button {
   border: 1px solid var(--line);
   color: inherit;
   padding: 9px 13px;
-  font-size: 12px;
+  font-size: 15.36px;
 }
 button:hover:not(:disabled) {
-  background: #2a3e2d;
+  background: #ececf1;
 }
 a {
   color: inherit;
@@ -77,19 +78,19 @@ a {
   display: none !important;
 }
 .masthead {
-  background: #0d1712;
-  color: #edf3e1;
+  background: #ffffff;
+  color: #17171c;
   display: flex;
   align-items: center;
   gap: 52px;
   padding: 25px 4.4%;
-  border-bottom: 1px solid #3a4b3f;
+  border-bottom: 1px solid #ececf1;
 }
 .wordmark {
   font-size: 27px;
   line-height: 0.8;
   font-weight: 800;
-  letter-spacing: -1.7px;
+  letter-spacing: 0;
   position: relative;
   padding-left: 43px;
   padding-right: 28px;
@@ -99,7 +100,7 @@ a {
   position: absolute;
   right: 0;
   top: 1px;
-  font: 11px var(--mono);
+  font: 14.5px var(--mono);
   letter-spacing: 0;
   color: var(--lime);
 }
@@ -132,17 +133,17 @@ a {
   gap: 5px;
 }
 .eyebrow {
-  font: 9px var(--mono);
-  letter-spacing: 1.3px;
-  color: #acbca3;
+  font: 14.5px var(--mono);
+  letter-spacing: 0;
+  color: #55555f;
 }
 .dataset-heading strong {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
 }
 .dataset-heading > span:last-child {
-  font: 11px var(--mono);
-  color: #bac5b4;
+  font: 14.5px var(--mono);
+  color: #55555f;
 }
 .masthead nav {
   margin-left: auto;
@@ -150,19 +151,19 @@ a {
   gap: 10px;
 }
 .masthead button {
-  border-color: #4b5c4e;
-  color: #edf3e1;
+  border-color: #17171c;
+  color: #17171c;
 }
 .masthead button:hover:not(:disabled) {
-  background: #3c503d;
+  background: #17171c;
 }
 #history-count {
   display: inline-block;
   background: var(--lime);
-  color: #142016;
+  color: #f6f6f9;
   padding: 2px 5px;
   margin-left: 8px;
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
 }
 main {
   padding: 0 4.4%;
@@ -178,32 +179,32 @@ main {
 h1 {
   font-size: clamp(31px, 4vw, 56px);
   font-weight: 500;
-  letter-spacing: -3px;
+  letter-spacing: 0;
   line-height: 1;
   margin: 0;
 }
 h1 > span {
-  color: #a6be8c;
+  color: #3a6600;
 }
 .workspace-status {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   display: flex;
   align-items: center;
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+  text-transform: none;
+  letter-spacing: 0;
 }
 .workspace-status i {
-  background: #92a38b;
+  background: #55555f;
   width: 6px;
   height: 6px;
   border-radius: 50%;
 }
 .workspace-status i.ready {
-  background: #c7e96f;
+  background: #3a6600;
 }
 .workspace-status i.error {
-  background: #eeb09b;
+  background: #c0135a;
 }
 .bench {
   display: grid;
@@ -214,7 +215,7 @@ h1 > span {
 .editor-panel {
   min-width: 0;
   border-right: 1px solid var(--line);
-  background: #17251c;
+  background: #f6f6f9;
 }
 .section-heading {
   display: flex;
@@ -227,22 +228,22 @@ h1 > span {
 }
 .section-heading h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 16.64px;
   font-weight: 600;
   white-space: nowrap;
 }
 .section-heading h2 > span {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   margin-right: 13px;
   color: var(--muted);
 }
 .section-heading > span {
-  font: 9px var(--mono);
+  font: 14.5px var(--mono);
   color: var(--muted);
   text-align: right;
 }
 .section-heading select {
-  font-size: 11px;
+  font-size: 14.5px;
   padding: 5px;
   max-width: 210px;
   width: 53%;
@@ -252,34 +253,34 @@ h1 > span {
 }
 .name-label {
   display: block;
-  font: 9px var(--mono);
-  letter-spacing: 0.8px;
+  font: 14.5px var(--mono);
+  letter-spacing: 0;
   color: var(--muted);
   margin: 23px 23px 7px;
 }
 #experiment-name {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #465b40;
+  border-bottom: 1px solid #17171c;
   margin: 0 23px 20px;
   width: calc(100% - 46px);
-  font-size: 17px;
+  font-size: 18px;
   padding: 0 0 10px;
-  letter-spacing: -0.4px;
+  letter-spacing: 0;
   color: var(--ink);
 }
 .sql-shell {
   display: flex;
-  background: #1c302a;
-  color: #e8efdd;
+  background: #f6f6f9;
+  color: #17171c;
   min-height: 271px;
   margin: 0 12px;
-  box-shadow: 0 5px 0 #0e1812;
-  border: 1px solid #101f18;
+  box-shadow: 0 5px 0 #ffffff;
+  border: 1px solid #f6f6f9;
 }
 .sql-shell pre {
-  font: 12px/1.8 var(--mono);
-  color: #809986;
+  font: 15.36px/1.8 var(--mono);
+  color: #55555f;
   padding: 17px 10px 17px 14px;
   margin: 0;
   text-align: right;
@@ -294,10 +295,10 @@ h1 > span {
   min-width: 0;
   width: 100%;
   background: transparent;
-  color: #ecf1db;
+  color: #17171c;
   border: 0;
   padding: 17px 14px 17px 0;
-  font: 12px/1.8 var(--mono);
+  font: 15.36px/1.8 var(--mono);
   resize: vertical;
   min-height: 271px;
   white-space: pre;
@@ -311,21 +312,21 @@ h1 > span {
   margin: 22px 23px 18px;
 }
 .parameters summary {
-  font-size: 11px;
+  font-size: 14.5px;
   cursor: pointer;
   color: var(--muted);
 }
 .parameters summary span {
   float: right;
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
 }
 .parameters textarea {
   margin-top: 9px;
   width: 100%;
-  background: #142018;
+  background: #f6f6f9;
   border: 1px solid var(--line);
   padding: 10px;
-  font: 11px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
   color: var(--ink);
   resize: vertical;
 }
@@ -336,7 +337,7 @@ fieldset {
   margin: 0;
 }
 legend {
-  font-size: 11px;
+  font-size: 14.5px;
   color: var(--muted);
   padding-right: 10px;
 }
@@ -344,7 +345,7 @@ legend {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font: 10px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
   margin-bottom: 8px;
   cursor: pointer;
 }
@@ -355,7 +356,7 @@ legend {
 #indexes small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 14.5px;
   overflow-wrap: anywhere;
 }
 .run-controls {
@@ -367,7 +368,7 @@ legend {
   gap: 14px;
 }
 .run-controls label {
-  font-size: 10px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 .run-controls select {
@@ -379,7 +380,7 @@ legend {
 }
 button.primary {
   background: var(--lime);
-  color: #142016;
+  color: #f6f6f9;
   border-color: var(--lime);
   font-weight: 600;
   padding: 12px 16px;
@@ -388,17 +389,17 @@ button.primary {
   margin-left: 22px;
 }
 button.primary:hover:not(:disabled) {
-  background: #d8f98a;
+  background: #3a6600;
 }
 .status {
-  font-size: 10px;
+  font-size: 14.5px;
   line-height: 1.65;
   margin: 0;
   padding: 0 23px 17px;
   color: var(--muted);
 }
 .status.error {
-  color: #f0b49c;
+  color: #c0135a;
 }
 .plan-panel {
   min-width: 0;
@@ -424,33 +425,33 @@ button.primary:hover:not(:disabled) {
   min-width: 0;
 }
 .experiment-toolbar strong {
-  font-size: 12px;
+  font-size: 15.36px;
   overflow-wrap: anywhere;
 }
 .experiment-toolbar button {
   padding: 6px 9px;
-  font-size: 10px;
+  font-size: 14.5px;
 }
 .state {
-  font: 8px var(--mono);
-  letter-spacing: 0.5px;
-  background: #2c3e2b;
+  font: 14.5px var(--mono);
+  letter-spacing: 0;
+  background: #ececf1;
   padding: 5px 6px;
   white-space: nowrap;
 }
 .state.running,
 .state.queued {
   background: var(--lime);
-  color: #142016;
+  color: #f6f6f9;
 }
 .state.failed,
 .state.interrupted,
 .state.cancelled {
-  background: #473025;
-  color: #f0b49c;
+  background: #ececf1;
+  color: #c0135a;
 }
 .binding {
-  font: 9px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
   color: var(--muted);
   padding: 0 21px 18px;
   border-bottom: 1px solid var(--line);
@@ -467,13 +468,13 @@ button.primary:hover:not(:disabled) {
   display: flex;
   flex: 1;
   align-items: center;
-  font: 8px var(--mono);
+  font: 14.5px var(--mono);
   color: var(--muted);
   gap: 12px;
   min-width: 0;
 }
 .plan-selectors select {
-  font-size: 11px;
+  font-size: 14.5px;
   max-width: 100%;
   min-width: 0;
   color: var(--ink);
@@ -482,13 +483,13 @@ button.primary:hover:not(:disabled) {
   flex: 1;
 }
 .plan-selectors > span {
-  color: #a6be8c;
+  color: #3a6600;
 }
 .plan-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 363px;
-  background-image: radial-gradient(#2c3d2e 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#ececf1 0.7px, transparent 0.7px);
   background-size: 11px 11px;
 }
 .plan-tree {
@@ -496,7 +497,7 @@ button.primary:hover:not(:disabled) {
   padding: 22px 18px;
   overflow: auto;
   max-height: 480px;
-  scrollbar-color: #526b48 transparent;
+  scrollbar-color: #17171c transparent;
 }
 .plan-tree + .plan-tree {
   border-left: 1px solid var(--line);
@@ -507,7 +508,7 @@ button.primary:hover:not(:disabled) {
   list-style: none;
 }
 .tree-list .tree-list {
-  border-left: 1px solid #52784c;
+  border-left: 1px solid #17171c;
   margin: 8px 0 0 10px;
   padding-left: 14px;
 }
@@ -516,34 +517,34 @@ button.primary:hover:not(:disabled) {
   padding-bottom: 13px;
 }
 .operator-card {
-  border: 1px solid #45663f;
-  background: #23372a;
+  border: 1px solid #17171c;
+  background: #ececf1;
   padding: 10px 11px;
-  box-shadow: 3px 3px 0 #0f1b13;
+  box-shadow: 3px 3px 0 #ffffff;
 }
 .operator-card strong {
   display: block;
-  font: 10px/1.4 var(--mono);
+  font: 14.5px/1.4 var(--mono);
   font-weight: bold;
-  color: #9bd6b7;
+  color: #3a6600;
   overflow-wrap: anywhere;
 }
 .operator-card.scan {
-  border-color: #6a5b3c;
-  background: #322f22;
+  border-color: #17171c;
+  background: #ececf1;
 }
 .operator-card.scan strong {
-  color: #e2bf7b;
+  color: #8a4b00;
 }
 .operator-card small {
   display: block;
-  font: 9px/1.6 var(--mono);
-  color: #b0bda1;
+  font: 14.5px/1.6 var(--mono);
+  color: #55555f;
   margin-top: 6px;
   overflow-wrap: anywhere;
 }
 .operator-card details {
-  font: 9px/1.5 var(--mono);
+  font: 14.5px/1.5 var(--mono);
   margin-top: 8px;
   color: var(--muted);
 }
@@ -559,7 +560,7 @@ button.primary:hover:not(:disabled) {
 }
 .empty {
   color: var(--muted);
-  font: 11px/1.8 var(--mono);
+  font: 14.5px/1.8 var(--mono);
   margin: 19px 10px;
   max-width: 360px;
 }
@@ -569,37 +570,37 @@ button.primary:hover:not(:disabled) {
   align-items: center;
   gap: 13px;
   padding: 17px 21px;
-  background: #213522;
+  background: #ececf1;
   min-height: 66px;
 }
 .agreement-icon {
   display: grid;
   place-items: center;
-  background: #36532d;
-  color: #c7e69d;
+  background: #ececf1;
+  color: #3a6600;
   width: 28px;
   height: 28px;
   flex: none;
 }
 .agreement strong {
   display: block;
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .agreement div > span {
   display: block;
-  font: 9px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
   color: var(--muted);
   margin-top: 4px;
 }
 .agreement.different {
-  background: #382d20;
+  background: #ececf1;
 }
 .agreement.different .agreement-icon {
-  background: #634728;
-  color: #f4c896;
+  background: #17171c;
+  color: #8a4b00;
 }
 .agreement.inconclusive {
-  background: #28372b;
+  background: #ececf1;
 }
 .measurement-panel,
 .results-panel {
@@ -617,18 +618,18 @@ button.primary:hover:not(:disabled) {
   gap: 16px;
   align-items: center;
   min-height: 50px;
-  border-bottom: 1px solid #344a36;
+  border-bottom: 1px solid #ececf1;
 }
 .timing-row:last-child {
   border-bottom: 0;
 }
 .timing-label {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
 }
 .timing-label small {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 14.5px;
   margin-top: 5px;
 }
 .timing-track {
@@ -638,10 +639,10 @@ button.primary:hover:not(:disabled) {
     to right,
     transparent 0,
     transparent calc(25% - 1px),
-    #364c39 calc(25% - 1px),
-    #364c39 25%
+    #ececf1 calc(25% - 1px),
+    #ececf1 25%
   );
-  border-left: 1px solid #55724c;
+  border-left: 1px solid #17171c;
 }
 .timing-bar {
   height: 14px;
@@ -649,41 +650,41 @@ button.primary:hover:not(:disabled) {
   position: absolute;
   top: 5px;
   left: 0;
-  background: #7a9d70;
+  background: #3a6600;
 }
 .timing-row:nth-child(2) .timing-bar {
-  background: #c7e96f;
+  background: #3a6600;
 }
 .timing-row:nth-child(3) .timing-bar {
-  background: #7dc9ad;
+  background: #3a6600;
 }
 .timing-dot {
   position: absolute;
   top: 1px;
   width: 1px;
   height: 22px;
-  background: #e9f4cf;
+  background: #3a6600;
   opacity: 0.55;
 }
 .timing-value {
   font: 18px var(--mono);
   text-align: right;
-  letter-spacing: -1px;
+  letter-spacing: 0;
 }
 .timing-value small {
-  font-size: 9px;
+  font-size: 14.5px;
   letter-spacing: 0;
   color: var(--muted);
 }
 .timing-setup {
-  font: 9px/1.7 var(--mono);
+  font: 14.5px/1.7 var(--mono);
   text-align: right;
   color: var(--muted);
 }
 #conditions {
   border-top: 1px solid var(--line);
   padding: 13px 21px;
-  font: 10px/1.8 var(--mono);
+  font: 14.5px/1.8 var(--mono);
   color: var(--muted);
 }
 #conditions summary {
@@ -702,7 +703,7 @@ button.primary:hover:not(:disabled) {
   border: 0;
   border-bottom: 2px solid transparent;
   padding: 13px 0;
-  font-size: 11px;
+  font-size: 14.5px;
 }
 .result-tabs .selected {
   border-color: var(--ink);
@@ -717,13 +718,13 @@ button.primary:hover:not(:disabled) {
 .data-table {
   border-collapse: collapse;
   min-width: 100%;
-  font: 10px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
 }
 .data-table th {
   text-align: left;
-  background: #243829;
-  color: #bfd0b2;
-  font-size: 9px;
+  background: #ececf1;
+  color: #55555f;
+  font-size: 14.5px;
   font-weight: normal;
   position: sticky;
   top: 0;
@@ -733,30 +734,30 @@ button.primary:hover:not(:disabled) {
 .data-table th,
 .data-table td {
   padding: 10px 20px;
-  border-bottom: 1px solid #344a36;
+  border-bottom: 1px solid #ececf1;
   white-space: nowrap;
 }
 .data-table tr:hover td {
-  background: #29402e;
+  background: #ececf1;
 }
 .data-table td small {
-  font-size: 8px;
-  color: #b0c29e;
+  font-size: 14.5px;
+  color: #3a6600;
   margin-right: 7px;
 }
 .null {
   font-style: italic;
-  color: #c3bd8e;
+  color: #8a4b00;
 }
 .difference {
   padding: 17px 21px;
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .difference pre {
-  font: 10px/1.7 var(--mono);
+  font: 14.5px/1.7 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #2c2d20;
+  background: #ececf1;
   padding: 14px;
 }
 .events {
@@ -770,13 +771,13 @@ button.primary:hover:not(:disabled) {
   gap: 20px;
   border-bottom: 1px solid var(--line);
   padding: 12px 0;
-  font: 10px/1.6 var(--mono);
+  font: 14.5px/1.6 var(--mono);
 }
 .events time {
   color: var(--muted);
 }
 footer {
-  font-size: 9px;
+  font-size: 14.5px;
   color: var(--muted);
   padding: 24px 0 30px;
   display: flex;
@@ -785,7 +786,7 @@ footer {
   line-height: 1.7;
 }
 footer > span:last-child {
-  font: 9px var(--mono);
+  font: 14.5px var(--mono);
   text-align: right;
 }
 dialog {
@@ -798,7 +799,7 @@ dialog {
   box-shadow: 0 20px 80px #0009;
 }
 dialog::backdrop {
-  background: #11271e88;
+  background: #f6f6f988;
   backdrop-filter: blur(3px);
 }
 .drawer-heading {
@@ -814,24 +815,24 @@ dialog::backdrop {
 }
 .drawer-heading h2 {
   font-size: 23px;
-  letter-spacing: -0.8px;
+  letter-spacing: 0;
   margin: 0;
 }
 #drawer-content {
   padding: 23px;
-  font-size: 12px;
+  font-size: 15.36px;
   line-height: 1.8;
 }
 #drawer-content h3 {
-  font-size: 12px;
+  font-size: 15.36px;
   margin: 24px 0 8px;
 }
 #drawer-content pre {
-  font: 10px/1.8 var(--mono);
+  font: 14.5px/1.8 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 15px;
-  background: #142219;
+  background: #f6f6f9;
 }
 #drawer-content a {
   overflow-wrap: anywhere;
@@ -846,27 +847,27 @@ dialog::backdrop {
 }
 .history-item strong {
   display: block;
-  font-size: 13px;
+  font-size: 16.64px;
   margin-bottom: 6px;
 }
 .history-item span {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   color: var(--muted);
 }
 .history-item .state {
   float: right;
-  font-size: 9px;
+  font-size: 14.5px;
 }
 .write-spec {
   padding: 20px 23px;
-  background: #1c302a;
-  color: #dce8cd;
+  background: #f6f6f9;
+  color: #17171c;
   margin: 0 12px 20px;
   min-height: 242px;
 }
 .write-spec > span {
-  font: 9px var(--mono);
-  color: #a8c47d;
+  font: 14.5px var(--mono);
+  color: #3a6600;
 }
 .write-spec strong {
   display: block;
@@ -875,12 +876,12 @@ dialog::backdrop {
 }
 .write-spec code {
   display: block;
-  font: 12px var(--mono);
+  font: 15.36px var(--mono);
   margin-top: 13px;
 }
 .write-spec p {
-  font: 11px/1.8 var(--mono);
-  color: #b6c9a9;
+  font: 14.5px/1.8 var(--mono);
+  color: #55555f;
   margin-top: 25px;
 }
 .batch-label {
@@ -888,7 +889,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   margin: 0 23px 24px;
-  font-size: 11px;
+  font-size: 14.5px;
 }
 .batch-label input {
   width: 80px;
@@ -899,25 +900,25 @@ dialog::backdrop {
 #pending-retry {
   margin: 0 23px 18px;
   padding: 10px;
-  background: #433a23;
-  font-size: 11px;
+  background: #ececf1;
+  font-size: 14.5px;
 }
 #pending-retry button {
   padding: 5px 7px;
-  font-size: 10px;
+  font-size: 14.5px;
   margin: 0 4px 4px 0;
 }
 .error-copy {
-  font: 11px/1.7 var(--mono);
-  color: #efb09a;
+  font: 14.5px/1.7 var(--mono);
+  color: #c0135a;
   overflow-wrap: anywhere;
 }
 .write-check {
-  font: 11px/1.8 var(--mono);
+  font: 14.5px/1.8 var(--mono);
   white-space: pre-line;
   padding: 12px;
-  background: #263c26;
-  border-left: 2px solid #b8da77;
+  background: #ececf1;
+  border-left: 2px solid #3a6600;
   margin-bottom: 12px;
 }
 .run-pulse .workspace-status i {
@@ -1007,7 +1008,7 @@ dialog::backdrop {
     flex: 1;
   }
   .dataset-heading > span:last-child {
-    font-size: 9px;
+    font-size: 14.5px;
   }
   main {
     padding: 0 12px;
@@ -1018,11 +1019,11 @@ dialog::backdrop {
   }
   h1 {
     font-size: 35px;
-    letter-spacing: -2px;
+    letter-spacing: 0;
     max-width: 210px;
   }
   .workspace-status {
-    font-size: 8px;
+    font-size: 14.5px;
     max-width: 90px;
     line-height: 1.6;
   }
@@ -1053,16 +1054,16 @@ dialog::backdrop {
     padding: 8px;
   }
   .operator-card strong {
-    font-size: 9px;
+    font-size: 14.5px;
   }
   .operator-card small {
-    font-size: 8px;
+    font-size: 14.5px;
   }
   .section-heading {
     padding: 15px 12px;
   }
   .section-heading > span {
-    font-size: 8px;
+    font-size: 14.5px;
     max-width: 140px;
   }
   .timing-row {
@@ -1073,16 +1074,16 @@ dialog::backdrop {
   .timing-setup {
     grid-column: 1/-1;
     text-align: left;
-    font-size: 8px;
+    font-size: 14.5px;
   }
   .timing-value {
-    font-size: 16px;
+    font-size: 18px;
   }
   .timing-rows {
     padding: 5px 12px;
   }
   .timing-label {
-    font-size: 9px;
+    font-size: 14.5px;
   }
   .events li {
     grid-template-columns: 1fr 1fr;
@@ -1095,7 +1096,7 @@ dialog::backdrop {
     padding: 14px 12px;
   }
   .agreement strong {
-    font-size: 11px;
+    font-size: 14.5px;
   }
   .experiment-toolbar {
     padding: 17px 12px 10px;
@@ -1128,21 +1129,21 @@ dialog::backdrop {
 .parameter-label {
   display: block;
   margin-top: 12px;
-  font-size: 11px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 .operator-card strong {
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .operator-card small,
 .operator-card details {
-  font-size: 11px;
+  font-size: 14.5px;
 }
 .sql-shell textarea {
-  font-size: 13px;
+  font-size: 16.64px;
 }
 .data-table {
-  font-size: 11px;
+  font-size: 14.5px;
 }
 .result-tabs {
   flex-wrap: wrap;
@@ -1150,13 +1151,13 @@ dialog::backdrop {
 }
 @media (max-width: 720px) {
   .operator-card strong {
-    font-size: 11px;
+    font-size: 14.5px;
   }
   .operator-card small {
-    font-size: 10px;
+    font-size: 14.5px;
   }
   .sql-shell textarea {
-    font-size: 12px;
+    font-size: 15.36px;
   }
 }
 
@@ -1176,21 +1177,21 @@ dialog::backdrop {
   gap: 15px;
 }
 .diff-heading h3 {
-  font-size: 13px;
+  font-size: 16.64px;
   font-weight: 500;
 }
 .diff-verdict {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   padding: 5px 8px;
-  background: #2d4627;
-  color: #c0dda0;
+  background: #ececf1;
+  color: #3a6600;
 }
 .diff-verdict.different {
-  color: #edc18d;
-  background: #4a3523;
+  color: #8a4b00;
+  background: #ececf1;
 }
 .diff-summary {
-  font: 11px/1.8 var(--mono);
+  font: 14.5px/1.8 var(--mono);
   color: var(--muted);
   margin-top: 0;
 }
@@ -1203,14 +1204,14 @@ dialog::backdrop {
 .diff-side {
   min-width: 0;
   border: 1px solid var(--line);
-  background: #1c3023;
+  background: #f6f6f9;
 }
 .diff-side h4 {
-  font-size: 12px;
+  font-size: 15.36px;
   margin: 14px 14px 6px;
 }
 .diff-count {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   color: var(--muted);
   margin: 0 14px 14px;
 }
@@ -1223,16 +1224,16 @@ dialog::backdrop {
   padding: 10px 14px;
 }
 .diff-side .data-table td {
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .data-table .type-label {
   display: block;
-  font-size: 10px;
-  color: #b6c69e;
+  font-size: 14.5px;
+  color: #3a6600;
   margin-top: 3px;
 }
 .raw-comparison {
-  font: 10px var(--mono);
+  font: 14.5px var(--mono);
   color: var(--muted);
 }
 .raw-comparison summary {
@@ -1249,7 +1250,7 @@ dialog::backdrop {
     align-items: flex-start;
   }
   .diff-heading h3 {
-    font-size: 12px;
+    font-size: 15.36px;
   }
   .difference {
     padding: 13px;
@@ -1258,13 +1259,13 @@ dialog::backdrop {
 
 /* Task content uses readable type; compact metadata remains secondary. */
 button {
-  font-size: 14px;
+  font-size: 17.92px;
 }
 .section-heading h2 {
-  font-size: 16px;
+  font-size: 18px;
 }
 .section-heading select {
-  font-size: 13px;
+  font-size: 16.64px;
 }
 .section-heading > span,
 .dataset-heading > span:last-child,
@@ -1293,7 +1294,7 @@ footer > span:last-child,
 #drawer-content pre,
 .batch-label,
 .write-spec > span {
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .sql-shell textarea,
 .parameters textarea,
@@ -1312,10 +1313,10 @@ footer > span:last-child,
 .empty,
 .error-copy,
 .diff-side .data-table td {
-  font-size: 14px;
+  font-size: 17.92px;
 }
 .sql-shell pre {
-  font-size: 14px;
+  font-size: 17.92px;
 }
 #indexes small,
 .data-table th,
@@ -1323,25 +1324,25 @@ footer > span:last-child,
 .operator-card details,
 .diff-heading h3,
 .diff-side h4 {
-  font-size: 13px;
+  font-size: 16.64px;
 }
 .operator-card strong {
-  font-size: 14px;
+  font-size: 17.92px;
 }
 .experiment-toolbar button {
-  font-size: 12px;
+  font-size: 15.36px;
 }
 .diff-verdict {
-  font-size: 12px;
+  font-size: 15.36px;
 }
 #drawer-content {
-  font-size: 16px;
+  font-size: 18px;
 }
 #drawer-content h3 {
-  font-size: 15px;
+  font-size: 18px;
 }
 .history-item strong {
-  font-size: 15px;
+  font-size: 18px;
 }
 .timing-row {
   grid-template-columns: 210px minmax(0, 1fr) 95px 220px;
@@ -1370,14 +1371,14 @@ footer > span:last-child,
 }
 @media (max-width: 720px) {
   .workspace-status {
-    font-size: 11px;
+    font-size: 14.5px;
     max-width: 105px;
   }
   .dataset-heading > span:last-child {
-    font-size: 11px;
+    font-size: 14.5px;
   }
   .section-heading > span {
-    font-size: 11px;
+    font-size: 14.5px;
     max-width: 155px;
   }
   .timing-row {
@@ -1385,14 +1386,14 @@ footer > span:last-child,
   }
   .timing-label,
   .plan-selectors select {
-    font-size: 12px;
+    font-size: 15.36px;
   }
   .operator-card strong {
-    font-size: 13px;
+    font-size: 16.64px;
   }
   .operator-card small,
   .operator-card details {
-    font-size: 12px;
+    font-size: 15.36px;
   }
   .plan-pair {
     grid-template-columns: 1fr;
@@ -1414,12 +1415,106 @@ footer > span:last-child,
     gap: 8px;
   }
   .run-controls label {
-    font-size: 12px;
+    font-size: 15.36px;
   }
   .primary span {
     margin-left: 0;
   }
   .diff-heading h3 {
-    font-size: 13px;
+    font-size: 16.64px;
+  }
+}
+
+/* Highlighter on white paper. */
+.masthead {
+  background: #c8ff00;
+  border-bottom: 0;
+  color: #17171c;
+}
+.masthead * {
+  color: #17171c;
+}
+.edition,
+.mark {
+  display: none;
+}
+.wordmark {
+  padding: 0;
+  font: 900 26px/0.95 Anybody, sans-serif;
+  font-stretch: 135%;
+}
+h1,
+h2 {
+  font-family: Anybody, sans-serif;
+  font-weight: 900;
+  font-stretch: 130%;
+}
+button,
+input,
+select,
+textarea {
+  border: 2px solid #17171c;
+}
+.masthead button {
+  border-color: #17171c;
+  background: transparent;
+}
+.primary {
+  background: #17171c;
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: #3a37c9;
+}
+.timing-bar {
+  background: #c8ff00;
+  border: 2px solid #17171c;
+}
+.timing-dot {
+  background: #17171c;
+}
+.agreement-icon {
+  color: #17171c;
+}
+.primary,
+#run {
+  background: #17171c;
+  color: #fff;
+}
+.eyebrow,
+#dataset-caption,
+.workspace-status,
+.binding,
+.agreement span,
+.timing-label,
+.timing-label small,
+.timing-setup,
+#row-caption,
+#timing-region,
+.state,
+.name-label,
+.plan-selectors label,
+.plan-selectors select,
+.plan-key,
+details summary,
+footer * {
+  font-family: RethinkSans, sans-serif;
+}
+.bench,
+.measurement-panel,
+.results-panel {
+  border: 2px solid #17171c;
+  background: #fff;
+}
+.timing-row:nth-child(n) .timing-bar {
+  background: #c8ff00;
+}
+@media (max-width: 650px) {
+  .section-heading {
+    flex-wrap: wrap;
+  }
+  .section-heading h2,
+  h1 {
+    font-stretch: 100%;
   }
 }

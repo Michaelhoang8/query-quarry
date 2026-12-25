@@ -27,12 +27,8 @@ DuckDB's [security overview](https://duckdb.org/docs/2.0/operations_manual/secur
 
 The small FIX-* unit-test rows, legacy customers/orders and +1-cent write adjustments are controlled original fixtures, clearly separate from the real Calgary snapshot. They are not actual transactions or publisher corrections.
 
-The interface, CSS mark and operator diagrams are original code. Plan diagrams derive from executed SQLite EXPLAIN QUERY PLAN and DuckDB physical-plan JSON. Screenshots are actual local browser captures, not design mockups. The browser export was downloaded from the running app and compared exactly with its saved catalog object.
+The page in `pages/` also uses [APSW](https://rogerbinns.github.io/apsw/) to watch SQLite read its file. It's only needed to record again.
 
-The older docs/workbench.png is retained historical imagery of the original synthetic SQLite interface; it is not evidence of the rebuilt application.
+## Fonts
 
-## Bundled typography
-
-Space Grotesk supplies the interface typography; JetBrains Mono supplies SQL, physical operator details, typed values and measurements. Both are bundled under `assets/fonts` with their SIL Open Font License 1.1 files. The [font manifest](../assets/fonts/provenance.json) records pinned upstream Google Fonts commit URLs, byte counts and SHA-256 digests. Runtime font requests stay on this app's loopback origin.
-
-The dark-theme revision changes CSS, document color-scheme metadata and two exact static font routes. It does not change SQL execution, source preparation, database schemas or experiment contracts. Because the static routes live in a source-hashed server file, the six-case evidence was genuinely regenerated in a separate workspace and reverified rather than attaching a new hash to previous measurements.
+Anybody and Rethink Sans, both under the SIL Open Font License. The licence files are beside the fonts.

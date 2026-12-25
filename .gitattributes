@@ -3,5 +3,9 @@
 *.jpg -text
 *.png -text
 *.mp4 -text
-*.ttf binary
+*.woff2 -text
 assets/fonts/*OFL.txt -text -whitespace
+pages/page/*OFL.txt -text -whitespace
+assets/fonts/*OFL.txt -text -whitespace
+pages/index.html text eol=lf
+pages/recorded.json text eol=lf
